@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>한국사격협회 | KOREA SHOOTING ASSOCIATION</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/share-tech-mono@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/saira-stencil-one@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/rajdhani@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/rajdhani@5/700.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Pretendard,system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:#1a1f2b;background:#fff}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+ul{list-style:none}
+.mono{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace}
+body.fed #page>#arch, body.arch #page>#fed{display:none}
+
+/* ================= 연맹 공식 사이트 ================= */
+#fed{--navy:#0a2a66;--blue:#1d5bd6;--red:#c8102e;--gray:#f3f5f9;--line:#e3e7ef;--sub:#6b7385}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.util{background:var(--navy);color:#c9d4ec;font-size:12px}
+.util .wrap{display:flex;justify-content:flex-end;gap:18px;padding:8px 20px}
+.gnb{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:20}
+.gnb .wrap{display:flex;align-items:center;justify-content:space-between;height:76px;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;flex:none}
+.logo svg{width:38px;height:38px}
+.logo b{display:block;font-size:19px;font-weight:800;color:var(--navy);letter-spacing:-.02em}
+.logo small{display:block;font-size:10px;letter-spacing:.14em;color:var(--sub);font-weight:600}
+.menu{display:flex;gap:4px;overflow-x:auto}
+.menu a{padding:10px 16px;font-weight:700;font-size:15px;white-space:nowrap;border-bottom:3px solid transparent}
+.menu a:hover{color:var(--blue);border-color:var(--blue)}
+
+/* 메인 비주얼 */
+.visual{position:relative;height:440px;overflow:hidden;background:var(--navy)}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity .8s;display:flex;align-items:center}
+.slide.on{opacity:1}
+.slide .wrap{width:100%;display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center;color:#fff}
+.s1{background:linear-gradient(110deg,#071d4a 0%,#0a2a66 45%,#1d5bd6 100%)}
+.s2{background:linear-gradient(110deg,#0c1424,#203a6b)}
+.s3{background:linear-gradient(110deg,#7a0b1d,#c8102e)}
+.s4{background:linear-gradient(110deg,#0a1530,#2a2f5a)}
+.bimg{position:absolute;top:0;right:0;bottom:0;width:60%;z-index:1;-webkit-mask:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.6) 18%,#000 42%);mask:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.6) 18%,#000 42%)}
+.bimg img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 6s ease}
+.slide.on .bimg img{transform:scale(1)}
+.bimg::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,20,45,.35),transparent 30%)}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:5px 10px;background:var(--red);margin-bottom:16px;letter-spacing:.05em}
+.s3 .tag{background:#fff;color:var(--red)}
+.slide h2{font-size:clamp(22px,3.4vw,38px);font-weight:800;line-height:1.35;letter-spacing:-.02em}
+.slide p{margin-top:14px;font-size:15px;opacity:.85;line-height:1.6}
+.slide .more{display:inline-block;margin-top:24px;padding:11px 22px;border:1px solid rgba(255,255,255,.6);font-size:13px;font-weight:600}
+.slide .more:hover{background:#fff;color:var(--navy)}
+.photo{justify-self:end;width:300px;height:340px;align-self:end;margin-top:100px;position:relative}
+.photo img,.photo .ph{width:100%;height:100%;object-fit:cover;object-position:top}
+.photo .ph{display:grid;place-items:end center;background:linear-gradient(180deg,transparent,rgba(255,255,255,.08))}
+.photo .ph svg{width:80%;opacity:.35}
+.photo .medal{position:absolute;left:-20px;bottom:40px;background:#fff;color:var(--navy);padding:10px 14px;font-size:12px;font-weight:800;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.photo .medal span{color:#c99a1c}
+.dots{position:absolute;left:0;right:0;bottom:22px}
+.dots .wrap{display:flex;gap:8px}
+.dots button{width:28px;height:4px;background:rgba(255,255,255,.35)}
+.dots button.on{background:#fff}
+
+/* 배너 왼쪽 마름모 메뉴 */
+.dmenu{position:absolute;inset:0;z-index:3;pointer-events:none;display:flex;align-items:center}
+.dmenu .wrap{width:100%}
+.dgrid{position:relative;width:356px;height:356px;pointer-events:auto}
+.dm{position:absolute;width:120px;height:120px;transform:rotate(45deg);border:2px solid rgba(255,255,255,.9);border-radius:16px;background:rgba(20,24,32,.62);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);display:grid;place-items:center;transition:background .2s,transform .2s;color:#fff}
+.dm span{transform:rotate(-45deg);display:flex;flex-direction:column;align-items:center;gap:7px;font-size:13px;font-weight:600;text-align:center;line-height:1.3;max-width:96px;word-break:keep-all}
+.dm svg{width:30px;height:30px}
+.dm:hover{background:rgba(29,91,214,.85);transform:rotate(45deg) scale(1.04)}
+.dm.d0{left:118px;top:25px}.dm.d1{left:25px;top:118px}.dm.d2{left:211px;top:118px}.dm.d3{left:118px;top:211px}
+/* 배너 아래 공지 줄 */
+.nbar{background:#fff;border-bottom:1px solid var(--line);padding:14px 0}
+.nbar .wrap{display:flex;align-items:center;gap:14px;border:1px solid #cfd6e2;padding:0 0 0 18px;height:50px}
+.nb-tag{flex:none;font-size:11px;font-weight:800;letter-spacing:.05em;padding:3px 8px;color:#fff;background:var(--red)}
+.nb-tag.t-schedule{background:var(--blue)}.nb-tag.t-notice{background:#0f8a4a}
+.nb-t{flex:1;font-size:15px;font-weight:600;color:#1a1f2b;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.nb-t:hover{color:var(--blue);text-decoration:underline}
+.nb-t.in{animation:nbin .45s ease}
+@keyframes nbin{from{opacity:0;transform:translateY(8px)}}
+.nb-ctl{flex:none;display:flex;align-items:center;height:100%;border-left:1px solid #cfd6e2}
+.nb-ctl button{width:44px;height:100%;font-size:20px;color:#6b7385}
+.nb-ctl button:hover{background:var(--gray);color:var(--navy)}
+.nb-ctl span{padding:0 12px;font-size:14px;font-weight:700;color:var(--navy);border-left:1px solid #cfd6e2;border-right:1px solid #cfd6e2;height:100%;display:flex;align-items:center}
+
+/* 퀵메뉴 */
+.quick{background:#fff;border-bottom:1px solid var(--line)}
+.quick ul{display:grid;grid-template-columns:repeat(6,1fr)}
+.quick li a{display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px 6px;font-size:13px;font-weight:600;color:#39415a;border-right:1px solid var(--line)}
+.quick li:last-child a{border-right:0}
+.quick svg{width:30px;height:30px;color:var(--blue)}
+.quick a:hover{color:var(--blue)}
+
+section.blk{padding:56px 0}
+section.gray{background:var(--gray)}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:20px}
+.hd h3{font-size:24px;font-weight:800;letter-spacing:-.02em}
+.hd h3 em{font-style:normal;color:var(--blue)}
+.hd a{font-size:13px;color:var(--sub)}
+.grid2{display:grid;grid-template-columns:1.4fr 1fr;gap:40px}
+
+/* 게시판 */
+.tabs{display:flex;gap:2px;border-bottom:2px solid var(--navy)}
+.tabs button{padding:10px 18px;font-weight:700;font-size:14px;color:var(--sub);background:var(--gray)}
+.tabs button.on{background:var(--navy);color:#fff}
+.board li{border-bottom:1px solid var(--line)}
+.board li button{width:100%;display:flex;gap:14px;align-items:center;padding:15px 4px;text-align:left}
+.board li button:hover b{color:var(--blue);text-decoration:underline}
+.board .cat{flex:none;font-size:11px;font-weight:700;color:var(--blue);border:1px solid var(--blue);padding:2px 7px}
+.board .cat.r{color:var(--red);border-color:var(--red)}
+.board b{flex:1;font-weight:500;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.board time{flex:none;font-size:13px;color:var(--sub)}
+.board .new{color:var(--red);font-size:10px;font-weight:800;margin-left:4px}
+
+/* 일정 */
+.sched li{display:flex;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.sched .d{flex:none;width:62px;text-align:center;background:var(--navy);color:#fff;padding:8px 0}
+.sched .d b{display:block;font-size:20px;font-weight:800;line-height:1.1}
+.sched .d small{font-size:11px;opacity:.75}
+.sched p b{display:block;font-weight:700;font-size:15px}
+.sched p small{font-size:13px;color:var(--sub)}
+.sched .k{margin-left:auto;flex:none;font-size:11px;font-weight:700;padding:3px 8px;background:#e8eefc;color:var(--blue)}
+.sched .k.i{background:#fde8eb;color:var(--red)}
+
+/* 선수 프로필 */
+.player{display:grid;grid-template-columns:260px 1fr;background:#fff;border:1px solid var(--line)}
+.player .pic{background:linear-gradient(160deg,#0a2a66,#1d5bd6);display:grid;place-items:end center;min-height:300px;position:relative}
+.player .pic img{width:100%;height:100%;object-fit:cover;object-position:center 12%;position:absolute;inset:0;z-index:1}
+.player .pic .no{z-index:2;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.player .pic svg{width:70%;opacity:.3;color:#fff}
+.player .pic .no{position:absolute;top:14px;left:14px;color:#fff;font-weight:800;font-size:13px;letter-spacing:.1em}
+.player .info{padding:28px 30px}
+.player .info small{font-size:12px;font-weight:700;color:var(--red);letter-spacing:.1em}
+.player .info h4{font-size:26px;font-weight:800;margin:6px 0 2px}
+.player .info h4 span{font-size:14px;color:var(--sub);font-weight:500;margin-left:6px}
+.spec{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 24px;margin:18px 0;font-size:14px}
+.spec dt{font-size:12px;color:var(--sub)}
+.spec dd{font-weight:600}
+.career{border-top:1px solid var(--line);padding-top:14px;font-size:14px;line-height:1.9}
+.career li::before{content:"";display:inline-block;width:6px;height:6px;background:#c99a1c;margin-right:8px;vertical-align:middle}
+.btn{display:inline-block;margin-top:18px;padding:11px 20px;background:var(--navy);color:#fff;font-size:13px;font-weight:700}
+.btn:hover{background:var(--blue)}
+
+/* 포토 */
+.photos{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.photos button{text-align:left}
+.photos .th{aspect-ratio:4/3;background:linear-gradient(140deg,#dfe6f5,#b9c8e8);overflow:hidden;display:grid;place-items:center;color:#8494b8;font-size:12px}
+.photos .th img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.photos button:hover img{transform:scale(1.05)}
+.photos p{margin-top:10px;font-size:14px;font-weight:600}
+.photos small{font-size:12px;color:var(--sub)}
+
+/* 관련 사이트 */
+.family{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.family a{border:1px solid var(--line);background:#fff;padding:18px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.family a small{display:block;font-weight:400;font-size:12px;color:var(--sub);margin-top:4px}
+.family a:hover{border-color:var(--blue);color:var(--blue)}
+
+.foot{background:#1b2230;color:#9aa3b5;font-size:13px;line-height:1.8;padding:36px 0}
+.foot b{color:#fff}
+.foot .note{margin-top:10px;font-size:12px;color:#6d7689}
+
+/* 기사 모달 */
+.modal{position:fixed;inset:0;background:rgba(10,16,30,.6);z-index:50;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.on{display:flex}
+.modal .box{background:#fff;max-width:720px;width:100%;max-height:85vh;overflow:auto;padding:36px}
+.modal .cat{font-size:12px;font-weight:700;color:var(--blue)}
+.modal h5{font-size:24px;font-weight:800;margin:8px 0 6px;line-height:1.4}
+.modal time{font-size:13px;color:#6b7385;display:block;padding-bottom:18px;border-bottom:2px solid #0a2a66}
+.modal .txt{padding:22px 0;line-height:1.9;font-size:15px;white-space:pre-line}
+.modal .x{float:right;font-size:13px;padding:8px 14px;background:#0a2a66;color:#fff}
+body.arch .modal .box{background:#060a11;color:#d9f4ff;border:1px solid rgba(124,212,255,.3);font-family:ui-monospace,Menlo,monospace}
+body.arch .modal time{border-color:#7cd4ff;color:#6f8ea3}
+body.arch .modal .cat{color:#7cd4ff}
+body.arch .modal .x{background:#7cd4ff;color:#04070c}
+
+@media(max-width:860px){
+  .gnb .wrap{flex-direction:column;height:auto;padding:12px 20px 0;align-items:flex-start;gap:6px}
+  .menu{width:100%;margin:0 -16px}
+  .visual{height:420px}
+  .slide .wrap{grid-template-columns:1fr}
+  .dgrid{transform:scale(.62);transform-origin:left center}
+  .bimg{width:100%;-webkit-mask:linear-gradient(90deg,transparent 0%,#000 55%);mask:linear-gradient(90deg,transparent 0%,#000 55%)}
+  .nb-ctl span{display:none}
+  .nbar .wrap{padding-left:10px;gap:10px}
+  .photo{position:absolute;right:-10px;bottom:0;width:170px;height:210px;opacity:.9}
+  .photo .medal{display:none}
+  .slide .txt{position:relative;z-index:2;padding-right:120px}
+  .quick ul{grid-template-columns:repeat(3,1fr)}
+  .quick li a{border-bottom:1px solid var(--line)}
+  .grid2{grid-template-columns:1fr}
+  .player{grid-template-columns:1fr}
+  .player .pic{min-height:240px}
+  .photos,.family{grid-template-columns:repeat(2,1fr)}
+  .board time{display:none}
+}
+
+/* ================= ARCH 글로벌 감시 ================= */
+#arch{word-break:keep-all;--c:#8fd8ff;--w:#e8eef2;--m:#5f7380;--l:rgba(200,220,230,.12);--red:#ff5a5a;--amb:#ffb454;--vio:#c4a3ff;background:#020406;color:var(--w);font-family:Pretendard,system-ui,sans-serif;min-height:100vh}
+#arch button{font:inherit;color:inherit}
+.mono{font-family:'Share Tech Mono',Pretendard,monospace}
+.gx{position:relative;height:100vh;height:100svh;min-height:680px;overflow:hidden;display:grid;grid-template-columns:240px minmax(0,1fr) 380px;background:#020406}
+.gx-top{position:absolute;top:0;left:0;right:0;z-index:6;display:flex;justify-content:space-between;align-items:center;padding:24px 36px;font-size:10px;letter-spacing:.2em;color:var(--m)}
+.gx-top .wm{display:flex;align-items:baseline;gap:14px}
+.gx-top .wm b{font-family:Pretendard,system-ui,sans-serif;font-weight:600;font-size:14px;letter-spacing:.5em;color:var(--w)}
+.gx-top .r{display:flex;gap:22px;align-items:center}
+.gx-top .r b{color:var(--c);font-weight:400}
+#arch .gx-top .switch{color:var(--m);font-size:10px;letter-spacing:.2em;font-family:'Share Tech Mono',Pretendard,monospace}
+#arch .gx-top .switch:hover{color:var(--w)}
+
+/* 왼쪽: 파일 목록 */
+.files{position:relative;z-index:3;padding:104px 0 36px 26px;display:flex;flex-direction:column}
+.files>small{font-size:8px;letter-spacing:.3em;color:var(--m);margin-bottom:10px}
+.fl{}
+#arch .fl button{display:grid;grid-template-columns:20px 1fr 14px;align-items:center;width:100%;padding:8px 10px 8px 0;border-bottom:0;text-align:left;position:relative;transition:padding .25s,background .25s}
+.fl em{font-style:normal;font-family:'Share Tech Mono',Pretendard,monospace;font-size:8.5px;color:var(--m)}
+.fl b{display:block;font-weight:600;font-size:11.5px;letter-spacing:.06em;color:var(--w)}
+.fl span{display:block;font-family:'Share Tech Mono',Pretendard,monospace;font-size:7px;letter-spacing:.14em;color:var(--m);margin-top:2px}
+.fl i{font-style:normal;color:var(--m);font-size:10px;text-align:right}
+#arch .fl button.open::before{content:"";position:absolute;left:-26px;top:-1px;bottom:-1px;width:2px;background:var(--c);box-shadow:0 0 10px var(--c)}
+.fl button.open b{color:var(--c)}
+.fl button.open i{color:var(--c)}
+#arch .fl button:not(.lock):hover{padding-left:8px;background:linear-gradient(90deg,rgba(143,216,255,.06),transparent)}
+.fl button.lock b{color:#6f7f89}
+.fl button.lock span{color:#a35454}
+.fl button.no{animation:no .35s}
+.kids{position:relative;overflow:hidden;max-height:400px;transition:max-height .35s ease}
+.more2{overflow:hidden;max-height:0;transition:max-height .35s ease}
+.grpw.ex .more2{max-height:200px}
+#arch .fl button.tog{grid-template-columns:20px 1fr 14px;padding:6px 10px 6px 14px}
+.fl button.tog b{font-family:'Share Tech Mono',Pretendard,monospace;font-weight:400;font-size:8px;letter-spacing:.22em;color:var(--m)}
+.fl button.tog:hover b{color:var(--w)}
+.kids::before{content:"";position:absolute;left:24px;top:0;bottom:14px;width:1px;background:rgba(143,216,255,.25)}
+#arch .fl button.kid{grid-template-columns:20px 1fr 14px;padding:6px 10px 6px 14px}
+.fl button.kid em.br{position:relative;width:8px;height:1px;background:rgba(143,216,255,.25);margin-left:10px}
+.fl button.kid b{font-size:11px;letter-spacing:.1em}
+.fl button.kid span{font-size:6.5px;margin-top:1px}
+#arch .fl button.kid.open::before{left:-36px}
+.fl button.grp b{font-size:12.5px}
+.fl .cv{font-family:'Share Tech Mono',Pretendard,monospace;font-size:14px;color:var(--m)}
+@keyframes no{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.who{margin-top:auto;padding-top:16px;font-family:'Share Tech Mono',Pretendard,monospace;font-size:7.5px;letter-spacing:.2em;color:var(--m);line-height:2}
+.who b{color:var(--w);font-weight:400}.who .c{color:var(--c)}
+
+/* 배경 사진 */
+.pic{position:absolute;inset:0;z-index:0;margin:0;overflow:hidden}
+.pic .ph{position:absolute;inset:0;background:radial-gradient(ellipse at 52% 40%,#16293a 0%,#08121b 45%,#020406 85%);display:grid;place-items:center}
+.pic .ph span{font-family:'Share Tech Mono',Pretendard,monospace;font-size:10px;letter-spacing:.3em;color:rgba(143,216,255,.3);border:1px dashed rgba(143,216,255,.2);padding:10px 16px}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;filter:saturate(.55) brightness(.72) contrast(1.08)}
+.pic .tint{position:absolute;inset:0;background:#0b2a44;mix-blend-mode:color;opacity:.35;pointer-events:none}
+.pic::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(2,4,6,.92) 0%,rgba(2,4,6,.55) 16%,rgba(2,4,6,.05) 36%,rgba(2,4,6,.05) 58%,rgba(2,4,6,.6) 74%,rgba(2,4,6,.92) 100%),linear-gradient(0deg,rgba(2,4,6,.7) 0%,transparent 30%),linear-gradient(180deg,rgba(2,4,6,.6) 0%,transparent 18%)}
+.mid-sp{min-width:0}
+
+/* 통신 기록 (메신저) */
+.comm{flex:none;height:clamp(200px,calc(100vh - 500px),340px);display:flex;flex-direction:column;margin:22px 16px 0 0;border:1px solid rgba(232,238,242,.12);background:rgba(4,8,12,.72);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.cm-h{display:flex;align-items:center;gap:10px;white-space:nowrap;padding:8px 10px;border-bottom:1px solid var(--l);background:rgba(232,238,242,.03);font-size:8px;letter-spacing:.24em;color:var(--m)}
+.cm-h span:first-child{color:var(--w)}
+.cm-h i{display:inline-block;width:5px;height:5px;border-radius:50%;background:#ff4545;margin-right:7px;vertical-align:1px;animation:pl 1s steps(1) infinite}
+.wave{display:flex;align-items:center;gap:2px;height:10px;margin-left:auto}
+.wave b{display:block;width:2px;height:2px;background:var(--c);transition:height .08s}
+#comm{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-start;gap:7px;padding:10px 10px 12px}
+.cm-in{display:flex;align-items:center;gap:6px;padding:7px 10px;border-top:1px solid var(--l);font-family:'Share Tech Mono',Pretendard,monospace;font-size:8px;letter-spacing:.16em;color:var(--m)}
+.cm-in i{flex:1;height:1px;background:repeating-linear-gradient(90deg,var(--l) 0 3px,transparent 3px 6px)}
+.cm-in b{font-weight:400;color:var(--c)}
+#comm li{display:flex;flex-direction:column;align-items:flex-start;animation:fin .3s ease}
+#comm li em{font-style:normal;font-family:'Share Tech Mono',Pretendard,monospace;font-size:7.5px;letter-spacing:.2em;color:var(--m);margin:0 2px 3px}
+#comm li em time{margin-left:6px;opacity:.7}
+#comm li span{max-width:86%;font-size:11.5px;line-height:1.5;padding:6px 10px;background:rgba(232,238,242,.07);border:1px solid rgba(232,238,242,.1);color:#c6d2d9;border-radius:0 8px 8px 8px}
+#comm li.ed{align-items:flex-end}
+#comm li.ed em{color:var(--c)}
+#comm li.ed span{background:rgba(143,216,255,.12);border-color:rgba(143,216,255,.35);color:#eaf7ff;border-radius:8px 0 8px 8px}
+#comm li.sy{align-items:center}
+#comm li.sy em{display:none}
+#comm li.sy span{background:none;border:0;padding:2px 0;font-family:'Share Tech Mono',Pretendard,monospace;font-size:7.5px;letter-spacing:.22em;color:var(--m)}
+
+/* 감시 카메라 피드 */
+.cam-n{position:absolute;inset:0;z-index:1;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px);mix-blend-mode:overlay;animation:flk 4s steps(1) infinite}
+@keyframes flk{0%,100%{opacity:1}47%{opacity:.7}48%{opacity:1}83%{opacity:.85}}
+.cam-bar{position:absolute;left:0;right:0;height:90px;z-index:1;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(255,255,255,.035),transparent);animation:roll 7s linear infinite}
+@keyframes roll{from{top:-90px}to{top:100%}}
+.cam-tl,.cam-tr{position:absolute;top:70px;z-index:4;font-family:'Share Tech Mono',Pretendard,monospace;font-size:10px;letter-spacing:.2em;color:rgba(232,238,242,.85);text-shadow:0 0 6px rgba(0,0,0,.8)}
+.cam-tl{left:calc(240px + 24px)}.cam-tl b{font-weight:400;color:#fff}
+.cam-tr{right:calc(380px + 24px);display:flex;align-items:center;gap:8px}
+.cam-tr i{width:7px;height:7px;border-radius:50%;background:#ff4545;animation:pl 1s steps(1) infinite}
+.cam-tr em{font-style:normal;color:#ff8a8a}
+.cam-tr em:not(:empty)::before{content:"· "}
+.pic img{transition:filter .2s}
+.pic.dec img{animation:dec 1.4s steps(7) both}
+@keyframes dec{0%{filter:blur(14px) contrast(1.6) brightness(.3) saturate(0)}70%{filter:blur(3px) contrast(1.2) brightness(.6) saturate(.3)}100%{filter:saturate(.55) brightness(.72) contrast(1.08)}}
+.pic.gl img{transform:translateX(8px) skewX(-1.5deg);filter:hue-rotate(160deg) contrast(1.4) brightness(.7)}
+.pic.gl .cam-n{opacity:.4}
+
+/* 오른쪽: 지구 + LIVE */
+.side{position:relative;z-index:3;padding:84px 30px 36px 22px;display:flex;flex-direction:column;gap:12px;min-width:0;justify-content:flex-end}
+.side .gl-wrap{margin-bottom:auto}
+.gl-wrap{position:relative;display:flex;flex-direction:column;align-items:center}
+#globe{display:block}
+.scanrd{font-size:9px;letter-spacing:.22em;color:var(--m);text-align:center;margin-top:-6px}
+.scanrd b{color:var(--c);font-weight:400}
+.cnt{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cnt div{border:1px solid var(--l);padding:9px 12px;display:flex;justify-content:space-between;align-items:baseline}
+.cnt small{font-size:9px;letter-spacing:.12em;color:var(--m)}
+.cnt b{font-family:Pretendard,system-ui,sans-serif;font-weight:300;font-size:22px}
+.cnt .m b{color:var(--red)}.cnt .s b{color:var(--vio)}
+.feed{border:1px solid rgba(143,216,255,.25);background:rgba(2,5,8,.82);font-size:10.5px}
+.fd-h{display:flex;justify-content:space-between;padding:7px 12px;border-bottom:1px solid var(--l);font-size:9px;letter-spacing:.24em;color:var(--m)}
+.fd-h span:first-child{color:var(--c)}
+.fd-h i{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--c);margin-right:7px;vertical-align:1px;animation:pl 1.4s infinite}
+@keyframes pl{50%{opacity:.15}}
+#feed{height:132px;overflow:hidden;padding:6px 12px;display:flex;flex-direction:column;justify-content:flex-end}
+#feed li{display:flex;gap:10px;line-height:1.95;color:#b6c4cc;white-space:nowrap;animation:fin .3s ease}
+#feed li time{flex:none;color:var(--m)}
+#feed li span{overflow:hidden;text-overflow:ellipsis}
+#feed li.r span{color:#ff8a8a}
+#feed li.y span{color:var(--c)}
+#feed li:last-child span::after{content:"▌";color:var(--c);animation:pl .8s steps(1) infinite}
+@keyframes fin{from{opacity:0;transform:translateY(6px)}}
+
+/* 잠김 알림 */
+.toast{position:fixed;left:50%;bottom:40px;transform:translate(-50%,20px);opacity:0;z-index:30;border:1px solid rgba(255,90,90,.5);background:rgba(10,3,4,.92);padding:10px 16px;font-family:'Share Tech Mono',Pretendard,monospace;font-size:10px;letter-spacing:.24em;color:#ff8a8a;transition:.3s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* 출동 요청 */
+.disp{position:relative;max-height:0;opacity:0;overflow:hidden;transition:max-height .45s ease,opacity .35s,margin .35s;border:1px solid rgba(255,90,90,0);background:rgba(10,3,4,.92);margin-top:0}
+.disp.on{max-height:260px;opacity:1;border-color:rgba(255,90,90,.6);box-shadow:0 0 24px rgba(255,90,90,.12)}
+.dp-h{display:flex;justify-content:space-between;padding:8px 12px;background:rgba(255,90,90,.14);font-size:9px;letter-spacing:.26em;color:#ff8a8a}
+.dp-h i{display:inline-block;width:6px;height:6px;background:#ff5a5a;margin-right:8px;vertical-align:0;animation:pl .6s steps(1) infinite}
+.dp-b{padding:14px 14px 10px}
+.dp-t{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
+.dp-t b{font-weight:400;font-size:16px;color:#fff;letter-spacing:.06em}
+.dp-t span{font-family:Pretendard,system-ui,sans-serif;font-size:14px;color:#e8eef2}
+.dp-t em{font-style:normal;margin-left:auto;font-size:10px;color:#ff5a5a;border:1px solid rgba(255,90,90,.6);padding:2px 6px}
+.disp dl{display:grid;grid-template-columns:repeat(3,auto);gap:10px;justify-content:space-between;font-size:10px}
+.disp dt{font-size:8px;letter-spacing:.22em;color:var(--m);margin-bottom:3px}
+.disp dd{color:#e8eef2;font-family:Pretendard,system-ui,sans-serif;font-size:12px}
+#arch .dp-ok{font-family:'Share Tech Mono',Pretendard,monospace;display:block;width:100%;padding:10px;border-top:1px solid rgba(255,90,90,.35);font-size:10px;letter-spacing:.3em;color:#ff8a8a;transition:.2s}
+#arch .dp-ok:hover{background:#ff5a5a;color:#0a0304}
+
+@media(max-width:1100px){.gx{grid-template-columns:180px minmax(0,1fr) 330px}.cam-tl{left:204px}.cam-tr{right:354px}}
+@media(max-width:900px){
+  .gx{display:flex;flex-direction:column;height:auto;min-height:100vh;padding:64px 18px 30px}
+  .gx-top{padding:20px 18px}
+  .gx-top .wm span,.gx-top .r .t{display:none}
+  .pic{position:fixed}
+  .mid-sp{order:1;height:52vh}
+  .cam-tl{left:18px;top:60px}.cam-tr{right:18px;top:60px}
+  .comm{margin-right:0;height:300px}
+  .files{order:2;padding:26px 0 0}
+  #arch .fl button.open::before,#arch .fl button.kid.open::before{left:-18px}
+  .who{display:none}
+  .cam-tl,.cam-tr{font-size:8.5px;top:16px}.cam-tl{left:16px}.cam-tr{right:16px}
+  .side{order:3;padding:26px 0 0}
+}
+
+/* 글꼴: 로고 = 스텐실, 메뉴 = Rajdhani */
+.gx-top .wm b{font-family:'Saira Stencil One',Pretendard,sans-serif!important;font-weight:400;font-size:22px;letter-spacing:.32em}
+.fl b{font-family:'Rajdhani',Pretendard,sans-serif!important;font-weight:700;font-size:15px;letter-spacing:.12em}
+.fl button.kid b{font-size:14px;font-weight:600}
+.fl button.grp b{font-size:16px}
+#arch,#arch button{font-family:'Share Tech Mono',Pretendard,monospace}
+#comm li span,.dp-t b,.disp dd{font-family:Pretendard,system-ui,sans-serif}
+
+/* ================= 전환 효과 (유리 깨짐) ================= */
+.shards{position:fixed;inset:0;z-index:90;pointer-events:none;overflow:hidden;perspective:1400px}
+.shards.shake{animation:sh .05s steps(2) 6}
+@keyframes sh{0%{transform:translate(4px,-3px)}100%{transform:translate(-4px,3px)}}
+.shard{position:absolute;overflow:hidden;will-change:transform;contain:strict}
+.shard .edge{position:absolute;left:0;top:0;z-index:9;pointer-events:none;opacity:0;transition:opacity .12s}
+.shards.go .edge{opacity:1}
+.crack{position:fixed;inset:0;z-index:92;pointer-events:none;width:100%;height:100%}
+.crack path{fill:none;stroke:#fff;stroke-width:1.2;stroke-linejoin:bevel;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .14s cubic-bezier(.2,.9,.3,1)}
+.crack .sh path{stroke:rgba(0,0,0,.4);stroke-width:2.6}
+.crack path.w2{stroke-width:2.2}.crack path.w1{stroke-width:.95}.crack path.w0{stroke-width:.6;stroke:rgba(255,255,255,.8)}
+.crack.draw path{stroke-dashoffset:0}
+.crack .dust{fill:url(#bst);transform-box:fill-box;transform-origin:center;animation:dust .5s ease-out both}
+@keyframes dust{from{transform:scale(.2);opacity:1}to{transform:scale(1);opacity:.75}}
+.crack .burst{fill:url(#bst);transform-box:fill-box;transform-origin:center;animation:bst .22s ease-out both}
+@keyframes bst{from{transform:scale(.3);opacity:1}to{transform:scale(1.6);opacity:0}}
+.chip{position:fixed;z-index:93;pointer-events:none;background:rgba(240,244,248,.95);}
+.crack .hole{fill:#070707;stroke:rgba(255,255,255,.9);stroke-width:1.2}
+.flash{position:fixed;inset:0;background:#fff;z-index:95;pointer-events:none;animation:fl .25s forwards}
+/* 가이드 전환: 금 간 채로 색이 빠짐 */
+.shards .gphoto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 12%;z-index:1;opacity:0;transition:opacity .45s ease}
+.shards.drain .gphoto{opacity:1}
+.shards .tint{transition:opacity .45s ease;opacity:0}
+.shards.drain .tint{opacity:1}
+.shards.punch{animation:punch .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes punch{0%{transform:none}4%{transform:translate(6px,-4px) scale(1.02)}8%{transform:translate(-5px,3px) scale(1.026)}12%{transform:translate(3px,2px) scale(1.024)}17%{transform:translate(-2px,-1px) scale(1.02)}24%,100%{transform:scale(1.014)}}
+
+@keyframes fl{from{opacity:.75}to{opacity:0}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+</head>
+<body class="fed">
+
+<!-- ================================================================
+     ✏️ 내용 수정은 맨 아래 <script> 안의 DATA 부분만 고치면 돼요
+     ================================================================ -->
+
+<div id="page">
+<!-- ===================== 연맹 공식 사이트 ===================== -->
+<div id="fed">
+  <div class="util"><div class="wrap"><a href="#">HOME</a><a href="#">사이트맵</a><a href="#">ENGLISH</a></div></div>
+
+  <header class="gnb"><div class="wrap">
+    <a class="logo" href="#">
+      <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#0a2a66"/><circle cx="20" cy="20" r="12" fill="none" stroke="#fff" stroke-width="2"/><circle cx="20" cy="20" r="6" fill="#c8102e"/><path d="M20 0v9M20 31v9M0 20h9M31 20h9" stroke="#fff" stroke-width="2"/></svg>
+      <span><b id="orgName">한국사격협회</b><small>KOREA SHOOTING ASSOCIATION</small></span>
+    </a>
+    <nav class="menu">
+      <a href="#sec-team">국가대표</a>
+      <a href="#sec-news">뉴스·공지</a>
+      <a href="#sec-sched">대회일정</a>
+      <a href="#sec-family">관련사이트</a>
+    </nav>
+  </div></header>
+
+  <section class="visual" id="visual"></section>
+  <div class="nbar"><div class="wrap">
+    <span class="nb-tag" id="nbTag">PRESS</span>
+    <a class="nb-t" id="nbT" href="#sec-news">-</a>
+    <div class="nb-ctl"><button id="nbP" aria-label="이전">‹</button><span id="nbN">1 / 3</span><button id="nbX" aria-label="다음">›</button></div>
+  </div></div>
+
+  <nav class="quick"><div class="wrap"><ul>
+    <li><a href="#sec-sched"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>대회일정</a></li>
+    <li><a href="#sec-team"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>국가대표</a></li>
+    <li><a href="#sec-team"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="14" r="6"/><path d="M8 3l4 5 4-5"/></svg>경기기록</a></li>
+    <li><a href="#sec-news"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h16v16H4zM8 9h8M8 13h8M8 17h5"/></svg>보도자료</a></li>
+    <li><a href="#sec-news"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 10v4h3l6 5V5L7 10zM17 9a4 4 0 010 6"/></svg>공지사항</a></li>
+    <li><a href="#sec-family"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 14a5 5 0 007 0l3-3a5 5 0 00-7-7l-1 1M14 10a5 5 0 00-7 0l-3 3a5 5 0 007 7l1-1"/></svg>관련사이트</a></li>
+  </ul></div></nav>
+
+  <section class="blk gray" id="sec-team"><div class="wrap">
+    <div class="hd"><h3>국가대표 <em>선수 소개</em></h3></div>
+    <div class="player">
+      <div class="pic">
+        <!-- ✏️ 선수 사진: 저장소에 yejun.jpg 를 올리면 들어가요 -->
+        <img src="yejun.jpg" alt="" onerror="this.remove()">
+        <svg viewBox="0 0 100 100" fill="currentColor"><circle cx="50" cy="34" r="20"/><path d="M10 100c0-24 18-38 40-38s40 14 40 38z"/></svg>
+        <span class="no">NATIONAL TEAM</span>
+      </div>
+      <div class="info">
+        <small>MEN'S 25M RAPID FIRE PISTOL</small>
+        <h4>홍예준<span>HONG YEJUN</span></h4>
+        <dl class="spec" id="spec"></dl>
+        <ul class="career" id="career"></ul>
+        <!-- 이 버튼이 가이드 모드로 넘어가는 트리거 -->
+        <button class="btn switch">선수 상세 정보 ›</button>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="blk" id="sec-news"><div class="wrap grid2">
+    <div>
+      <div class="hd"><h3>뉴스 <em>·</em> 공지</h3></div>
+      <div class="tabs" id="boardTabs"></div>
+      <ul class="board" id="board"></ul>
+    </div>
+    <div id="sec-sched">
+      <div class="hd"><h3>대회일정</h3><a>2026 – 2027</a></div>
+      <ul class="sched" id="sched"></ul>
+    </div>
+  </div></section>
+
+
+  <section class="blk gray" id="sec-family"><div class="wrap">
+    <div class="hd"><h3>관련사이트</h3></div>
+    <div class="family" id="family"></div>
+  </div></section>
+
+  <footer class="foot"><div class="wrap">
+    <b>한국사격협회</b> KOREA SHOOTING ASSOCIATION<br>
+    © 2026 eden.zip. All rights reserved.
+    <p class="note">본 사이트는 창작 설정을 바탕으로 만든 개인 홈페이지이며, 실존 단체·인물과 관련이 없습니다.</p>
+  </div></footer>
+</div>
+
+<!-- ===================== ARCH 글로벌 감시 ===================== -->
+<div id="arch">
+  <div class="gx" id="hud">
+    <header class="gx-top mono">
+      <div class="wm"><b>ARCH</b><span>GLOBAL SURVEILLANCE</span></div>
+      <div class="r"><span class="t">SIGNED IN <b>EDEN</b></span><span class="t" id="clock">00:00:00</span><button class="switch">LOG OUT</button></div>
+    </header>
+
+    <!-- 왼쪽: 파일 목록 (카테고리 자리) -->
+    <nav class="files">
+      <small class="mono">ARCH://FILES</small>
+      <div class="fl" id="fl"></div>
+      <!-- 통신 기록 (메신저) -->
+      <section class="comm">
+        <div class="cm-h mono"><span><i></i>COMM · CH.2</span><span class="wave" id="wave"></span></div>
+        <ul id="comm"></ul>
+        <div class="cm-in"><span>EDEN</span><i></i><b>SEND ▸</b></div>
+      </section>
+      <div class="who">OPERATOR <b>EDEN</b><br>CLEARANCE <b>LV.5</b></div>
+    </nav>
+
+    <!-- 가운데: 큰 사진 (✏️ 저장소에 eden.jpg 를 올리면 들어가요) -->
+    <!-- 배경 사진 (✏️ 저장소에 eden.jpg 를 올리면 들어가요) -->
+    <figure class="pic">
+      <div class="ph"><span>BACKGROUND · eden.jpg</span></div>
+      <img src="eden.jpg" alt="" onerror="this.remove()">
+      <div class="tint"></div>
+      <div class="cam-n"></div>
+      <div class="cam-bar"></div>
+    </figure>
+    <div class="cam-tl mono"><b>CAM 07</b> — R.S.T. HANGAR B</div>
+    <div class="cam-tr mono"><i></i>REC <span id="tc">00:00:00:00</span><em id="camDep"></em></div>
+    <div class="mid-sp"></div>
+
+    <!-- 오른쪽: 지구 + LIVE -->
+    <aside class="side mono">
+      <div class="gl-wrap"><canvas id="globe"></canvas><div class="scanrd" id="scanrd">SCANNING</div></div>
+        <div class="disp mono" id="disp">
+        <div class="dp-h"><span><i></i>DISPATCH · RAMPANT SENTINEL</span><span id="dpT">--:--:--</span></div>
+        <div class="dp-b">
+          <div class="dp-t"><b id="dpId">-</b><span id="dpPlace"></span><em>RAMPANT</em></div>
+          <dl><div><dt>TARGET</dt><dd id="dpTg">-</dd></div><div><dt>CODENAME</dt><dd id="dpCode">-</dd></div><div><dt>ATTRIBUTE</dt><dd id="dpAttr">-</dd></div>
+          <div><dt>ASSIGNED</dt><dd id="dpWho">R.S.T. · EDEN</dd></div><div><dt>ETA</dt><dd id="dpEta">--</dd></div></dl>
+        </div>
+        <button class="dp-ok" id="dpOk">ACKNOWLEDGE</button>
+      </div>
+      <div class="feed"><div class="fd-h"><span><i></i>LIVE</span><span>ARCH TERMINAL</span></div><ul id="feed"></ul></div>
+    </aside>
+
+    <div class="toast" id="toast">ACCESS DENIED — CLEARANCE INSUFFICIENT</div>
+  </div>
+</div>
+</div>
+
+<div class="modal" id="modal"><div class="box">
+  <button class="x" onclick="closeM()">닫기</button>
+  <div class="cat" id="mCat"></div><h5 id="mTtl"></h5><time id="mDate"></time>
+  <div class="txt" id="mTxt"></div>
+</div></div>
+
+<script>
+/* =====================================================================
+   ✏️ DATA — 여기만 고치면 사이트 내용이 바뀌어요
+   ===================================================================== */
+
+// 메인 슬라이드 (3장)
+const SLIDES = [
+  // img: 배너 그림 파일 / pos: 그림에서 잘 보일 위치 (가로% 세로%)
+  {tag:"PRESS", title:"올림픽 금메달리스트 홍예준,\n2027 시즌 국가대표 확정", desc:"선발전 전 라운드 1위로 대표팀 승선. 동계 합숙훈련부터 합류한다.", link:0, img:"banner1.jpg", pos:"50% 10%"},
+  {tag:"SCHEDULE", title:"2026 국가대표 동계 합숙훈련\n12월 14일 진행", desc:"국가대표 선수단 전원이 참가합니다.", link:1, img:"banner2.jpg", pos:"50% 18%"},
+  {tag:"NOTICE", title:"2027 사격 국가대표\n최종 선발 결과 발표", desc:"남녀 권총·소총 부문 최종 명단을 확인하세요.", link:0, img:"banner3.jpg", pos:"50% 34%"},
+  {tag:"PRESS", title:"[포토] 홍예준,\n올림픽 시상대에 서다", desc:"25m 속사권총 금메달의 순간.", link:0, img:"banner4.jpg", pos:"50% 64%"},
+];
+
+// 뉴스·공지 (cat: 탭 이름 / body: 클릭하면 보이는 본문 — 글 백업용)
+const NEWS = [
+  {cat:"보도자료", date:"2026.12.08", title:"홍예준, 국가대표 선발전 1위… 2027 시즌 대표팀 승선", body:"여기에 기사 본문(또는 백업할 글)을 넣으세요.\n\n줄바꿈도 그대로 표시돼요."},
+  {cat:"공지사항", date:"2026.12.05", title:"2026 국가대표 동계 합숙훈련 일정 안내", body:"본문을 입력하세요."},
+  {cat:"보도자료", date:"2026.11.28", title:"[인터뷰] 홍예준 \"다음 목표도 정상\"", body:"본문을 입력하세요."},
+  {cat:"선수단 소식", date:"2026.11.20", title:"국가대표 선수단, 진천선수촌 입촌", body:"본문을 입력하세요."},
+  {cat:"공지사항", date:"2026.11.10", title:"공식 포토갤러리 운영 안내", body:"본문을 입력하세요."},
+  {cat:"선수단 소식", date:"2026.10.30", title:"홍예준, 유소년 사격 클리닉 재능기부", body:"본문을 입력하세요."},
+];
+
+// 대회일정 (type: 국내 / 국제)
+const SCHED = [
+  {m:"12", d:"14", name:"2026 국가대표 동계 합숙훈련", place:"진천선수촌", type:"국내"},
+  {m:"01", d:"20", name:"2027 국가대표 1차 평가전", place:"창원국제사격장", type:"국내"},
+  {m:"03", d:"08", name:"2027 ISSF 월드컵 1차", place:"해외", type:"국제"},
+  {m:"04", d:"15", name:"2027 회장기 전국사격대회", place:"창원국제사격장", type:"국내"},
+];
+
+// 선수 정보
+const SPEC = [["종목","남자 권총"],["소속","국가대표"],["주종목","25m 속사권총"],["국적","대한민국"]];
+const CAREER = [
+  "올림픽 사격 25m 속사권총 금메달",
+  "2027 국가대표 선발전 1위 (2026)",
+  "전국체육대회 25m 속사권총 금메달 (2026)",
+  "협회장기 전국사격대회 개인전 1위 (2026)",
+  "전국사격선수권대회 개인전 1위 (2025)",
+  "전국체육대회 25m 속사권총 은메달 (2025)"
+];
+
+// 관련사이트 = 링크트리
+const LINKS = [
+  {name:"TISTORY", url:"https://yejun.kr"},
+  {name:"LUVLINKS", url:"https://luvlinks.me/eden"},
+  {name:"LUVLOG", url:"https://luvlog.me/yejuni"},
+  {name:"LUVINFO", url:"https://luvinfo.me/yejun"},
+];
+
+// ── ARCH 모드 전용 ──
+// ✏️ 탐지 목록
+//   type: "M" 괴수 출몰 / "S" 폭주 센티넬 (폭주 센티넬이 잡히면 R.S.T.·에덴에게 출동 요청이 와요)
+//   place: 구역 이름 (예: A-01 구역)
+//   lv: A 빨강 / B 주황 / C 흰색, done:true 는 처리 완료
+//   폭주 센티넬은 code(코드네임), attr(속성: AERO / PYRE / VERDE / AQUA / FULMEN / GLACIES)도 적어 주세요
+const A_THREATS = [
+  {id:"K-0312", type:"M", lat:35.6,  lon:139.8,  place:"A-03 구역",        lv:"A"},
+  {id:"S-0417", type:"S", lat:37.5,  lon:127.0,  place:"A-01 구역",     lv:"B", code:"WRAITH",  attr:"AERO"},
+  {id:"K-0331", type:"M", lat:1.3,   lon:103.8,  place:"A-07 구역", lv:"B"},
+  {id:"K-0320", type:"M", lat:19.4,  lon:-99.1,  place:"C-02 구역",    lv:"B"},
+  {id:"S-0422", type:"S", lat:40.7,  lon:-74.0,  place:"C-05 구역",     lv:"A", code:"HALCYON", attr:"PYRE"},
+  {id:"K-0322", type:"M", lat:64.1,  lon:-21.9,  place:"B-04 구역",    lv:"A"},
+  {id:"S-0409", type:"S", lat:30.0,  lon:31.2,   place:"D-02 구역",        lv:"C", code:"MIRAGE",  attr:"VERDE"},
+  {id:"K-0317", type:"M", lat:-33.9, lon:151.2,  place:"E-01 구역",   lv:"C"},
+  {id:"K-0305", type:"M", lat:-22.9, lon:-43.2,  place:"F-03 구역", lv:"B", done:true},
+];
+// ✏️ 왼쪽 파일 목록
+//   children: 하위 항목 / open:true 열람 가능 / lock:true 잠김 (누르면 ACCESS DENIED)
+const A_FILES = [
+  {name:"HARMONY DIV."},
+  {name:"R.S.T.", children:[
+    {name:"EDEN", open:true},
+    {name:"HUGO", lock:true},
+    {name:"KARMA", lock:true},
+    {name:"JUSTICE", lock:true},
+  ]},
+  {name:"REPORT"},
+  {name:"SEALED", lock:true},
+];
+// (아래 데이터는 지금 화면에서 안 쓰여요 — 파일을 열었을 때 쓸 수 있게 남겨 둠)
+// ✏️ 통신 기록 (누가, 대사) — "EDEN"은 오른쪽 말풍선, "SYS"는 가운데 시스템 메시지
+const A_COMM = [
+  ["SYS","CH.2 OPEN — R.S.T."],
+  ["BEYL","에덴. 대상 위치 확인 바람."],
+  ["EDEN","하아… 찾았어."],
+  ["BEYL","지원 병력 대기 중. 지시 바람."],
+  ["EDEN","됐어, 내가 해."],
+  ["BEYL","대상 안정화까지 예상 소요 —"],
+  ["EDEN","빨리 끝내."],
+  ["SYS","CH.2 CLOSED"],
+];
+// ✏️ 출동 배정 팀원 (같은 이름을 여러 번 넣으면 더 자주 배정돼요)
+const A_ASSIGN = ["EDEN","EDEN","EDEN","KARMA","JUSTICE","HUGO"];
+// ✏️ 데이터 창 — R.S.T.
+const A_RST = [["임무","폭주 센티넬 제압"],["인원","4"],["담당 가이드","EDEN"],["대기 등급","2"],["누적 제압","38건"]];
+// ✏️ 데이터 창 — 부대 (이름, 상태, 출동중 여부)
+const A_UNITS = [["BANGUARD 1팀","C-07 구역 출동",1],["BANGUARD 2팀","대기",0],["R.S.T.","대기",0],["관측대 OBS-3","정찰",1],["의무대","대기",0]];
+// ✏️ 데이터 창 — 기록 (코드, 내용, 상태)
+const A_RECORDS = [["SEALED","S급 가이드 '타이드' 순직","SEALED"],["OP-1204","C-07 구역 괴수 진압","CLOSED"],["S-0398","폭주 센티넬 제압 · R.S.T.","CLOSED"],["OP-1211","태평양 서부 정찰","OPEN"]];
+// ARCH 위치 (지구 위에 하늘색으로 표시)
+const A_HOME = {lat:32.2, lon:-157.8, name:"ARCH", alt:"4,200 m"};
+// 실황 단말기 문장 (탐지 문장은 스캔할 때 자동으로 추가돼요)
+const A_FEED = [
+  "[긴급] BANGUARD 1팀 출동 — C-07 구역",
+  "[SYS] 글로벌 스캔 주기 갱신",
+  "[OPS] R.S.T. 대기 등급 2 유지",
+  "[NET] 외부 접속 시도 차단 · 3건",
+  "[SYS] 중앙기록원 동기화 완료",
+];
+const CATS = [];const REPORTS = [];const LOGS = [];const MISC = "";
+
+/* ===================================================================== */
+
+const $=s=>document.querySelector(s), B=document.body;
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const silhouette='<svg viewBox="0 0 100 100" fill="#fff"><circle cx="50" cy="34" r="20"/><path d="M10 100c0-24 18-38 40-38s40 14 40 38z"/></svg>';
+
+// 슬라이드
+// ✏️ 배너 왼쪽 마름모 메뉴 (이름, 링크)
+const DIAMONDS = [["대회 참가신청","#sec-sched"],["선수·지도자 등록","#sec-team"],["증명서 발급","#"],["동호인 등록","#"]];
+const DI_ICON = ['<circle cx="12" cy="15" r="5"/><path d="M8 3l4 6 4-6M12 13v4"/>','<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M8 8h8M8 12h5"/><path d="M13 17l2 2 4-4"/>','<rect x="4" y="5" width="16" height="14" rx="1"/><circle cx="12" cy="11" r="2.5"/><path d="M10 13.5l-1 4 3-1.5 3 1.5-1-4"/>','<circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.5 18c1.5-2.5 9.5-2.5 11 0"/>'];
+$("#visual").innerHTML = SLIDES.map((s,i)=>`
+  <div class="slide s${i+1}${i?"":" on"}"><div class="wrap">
+    <div class="txt"></div>
+  </div>${s.img?`<div class="bimg"><img src="${s.img}" alt="" style="object-position:${s.pos||"50% 20%"}" onerror="this.remove()"></div>`:""}</div>`).join("")
+  + `<div class="dmenu"><div class="wrap"><div class="dgrid">${DIAMONDS.map(([n,h],i)=>`<a class="dm d${i}" href="${h}"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">${DI_ICON[i]}</svg>${esc(n)}</span></a>`).join("")}</div></div></div>`
+  + `<div class="dots"><div class="wrap">${SLIDES.map((_,i)=>`<button class="${i?"":"on"}" data-i="${i}"></button>`).join("")}</div></div>`;
+let cur=0;
+function show(i){cur=(i+SLIDES.length)%SLIDES.length;document.querySelectorAll(".slide").forEach((el,k)=>el.classList.toggle("on",k===cur));document.querySelectorAll(".dots button").forEach((el,k)=>el.classList.toggle("on",k===cur));
+  const sl=SLIDES[cur];$("#nbTag").textContent=sl.tag;$("#nbTag").className="nb-tag t-"+sl.tag.toLowerCase();$("#nbT").textContent=sl.title.replace(/\n/g," ");$("#nbT").href=["#sec-news","#sec-sched"][sl.link]||"#sec-news";$("#nbN").textContent=(cur+1)+" / "+SLIDES.length;
+  const t=$("#nbT");t.classList.remove("in");void t.offsetWidth;t.classList.add("in")}
+document.querySelectorAll(".dots button").forEach(b=>b.onclick=()=>show(+b.dataset.i));
+$("#nbP").onclick=()=>show(cur-1);$("#nbX").onclick=()=>show(cur+1);
+show(0);
+setInterval(()=>show((cur+1)%SLIDES.length),5000);setInterval(()=>show((cur+1)%SLIDES.length),5000);
+
+// 게시판
+const cats=["전체",...new Set(NEWS.map(n=>n.cat))];
+$("#boardTabs").innerHTML=cats.map((c,i)=>`<button class="${i?"":"on"}">${c}</button>`).join("");
+function renderBoard(c){
+  $("#board").innerHTML=NEWS.map((n,i)=>({n,i})).filter(o=>c==="전체"||o.n.cat===c).slice(0,6).map(({n,i})=>
+   `<li><button onclick="openM(NEWS[${i}])"><span class="cat${n.cat==="공지사항"?" r":""}">${n.cat}</span><b>${esc(n.title)}${i<2?'<span class="new">N</span>':""}</b><time>${n.date}</time></button></li>`).join("");
+}
+document.querySelectorAll("#boardTabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#boardTabs button").forEach(x=>x.classList.toggle("on",x===b));renderBoard(b.textContent)});
+renderBoard("전체");
+
+$("#sched").innerHTML=SCHED.map(s=>`<li><div class="d"><b>${s.d}</b><small>${s.m}월</small></div><p><b>${esc(s.name)}</b><small>${esc(s.place)}</small></p><span class="k${s.type==="국제"?" i":""}">${s.type}</span></li>`).join("");
+$("#spec").innerHTML=SPEC.map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join("");
+$("#career").innerHTML=CAREER.map(c=>`<li>${esc(c)}</li>`).join("");
+$("#family").innerHTML=LINKS.map(l=>`<a href="${l.url}" target="_blank">${l.name}<small>${l.url.replace("https://","")}</small> ›</a>`).join("");
+
+// ARCH
+function closeD(){}
+const now=()=>new Date().toLocaleTimeString("en-GB",{timeZone:"Asia/Seoul"});
+setInterval(()=>{$("#clock").textContent=now()},1000);
+
+// 파일 목록
+let rstState="대기";function renderTab(){}
+const LOCK='<svg width="11" height="12" viewBox="0 0 11 12" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="1" y="5" width="9" height="6.5"/><path d="M3 5V3.5a2.5 2.5 0 015 0V5"/></svg>';
+const fBtn=(f,id,num,kid)=>`<button class="${kid?"kid ":""}${f.open?"open":""}${f.lock?" lock":""}${f.children?" grp":""}" data-id="${id}">${kid?'<em class="br"></em>':`<em>${num}</em>`}<div><b>${esc(f.name)}</b>${f.sub?`<span>${esc(f.sub)}</span>`:""}</div><i>${f.lock?LOCK:f.children?"":"→"}</i></button>`;
+$("#fl").innerHTML=A_FILES.map((f,i)=>{const n=String(i+1).padStart(2,"0");
+  if(!f.children)return fBtn(f,i,n);
+  return `<div class="grpw">${fBtn(f,i,n)}<div class="kids">${f.children.map((c,j)=>fBtn(c,i+"-"+j,"",1)).join("")}</div></div>`}).join("");
+document.querySelectorAll("#fl button").forEach(b=>b.onclick=()=>{
+  if(b.dataset.tog){const w=b.closest(".grpw");w.classList.toggle("ex");b.querySelector(".cv").textContent=w.classList.contains("ex")?"−":"+";return}
+  const [i,j]=b.dataset.id.split("-").map(Number),f=j===undefined?A_FILES[i]:A_FILES[i].children[j];
+  if(f.children)return;
+  if(f.lock){b.classList.remove("no");void b.offsetWidth;b.classList.add("no");const t=$("#toast");t.classList.add("on");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("on"),1600);feedLine(`[SEC] 접근 거부 — ${f.name}`);return}
+  /* 파일 열기: 다음 단계에서 연결 */
+});
+// 카메라 타임코드 + 가끔 끊김
+(function(){let f=0;setInterval(()=>{f=(f+1)%24;const d=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Seoul"}));$("#tc").textContent=[d.getHours(),d.getMinutes(),d.getSeconds(),f].map(x=>String(x).padStart(2,"0")).join(":")},1000/24);
+  (function gl(){setTimeout(()=>{if(B.classList.contains("arch")){const pc=$(".pic");pc.classList.add("gl");setTimeout(()=>pc.classList.remove("gl"),120+Math.random()*120)}gl()},5000+Math.random()*7000)})();})();
+
+// 통신 기록
+(function(){const ul=$("#comm"),wv=$("#wave");if(!ul)return;
+  wv.innerHTML=Array(18).fill("<b></b>").join("");const bars=[...wv.children];let talking=false;
+  setInterval(()=>bars.forEach(b=>b.style.height=(talking?3+Math.random()*11:2+Math.random()*2)+"px"),90);
+  let k=0;
+  function next(){
+    if(!B.classList.contains("arch")){setTimeout(next,800);return}
+    const [who,txt]=A_COMM[k%A_COMM.length];k++;
+    if(k%A_COMM.length===1&&ul.children.length)ul.innerHTML="";
+    const li=document.createElement("li");li.className=who==="EDEN"?"ed":who==="SYS"?"sy":"";
+    li.innerHTML=`<em>${esc(who)}<time>${now().slice(0,5)}</time></em><span></span>`;ul.appendChild(li);
+    while(ul.children.length>1&&ul.scrollHeight>ul.clientHeight+2)ul.firstElementChild.remove();
+    const sp=li.querySelector("span");let i=0;talking=who!=="SYS";
+    const iv=setInterval(()=>{sp.textContent=txt.slice(0,++i);while(ul.children.length>1&&ul.scrollHeight>ul.clientHeight+2)ul.firstElementChild.remove();if(i>=txt.length){clearInterval(iv);talking=false}},who==="EDEN"?70:35);
+    setTimeout(next,who==="SYS"&&k%A_COMM.length===0?6000:txt.length*(who==="EDEN"?70:35)+1600);
+  }
+  setTimeout(next,1200);
+})();
+// 실황
+function feedLine(t){const ul=$("#feed"),li=document.createElement("li");
+  if(t.startsWith("[긴급]")||t.includes("등급 A")||t.startsWith("[출동")||t.startsWith("[SEC]"))li.className="r";else if(t.startsWith("[알림]"))li.className="y";
+  li.innerHTML=`<time>${now()}</time><span></span>`;ul.appendChild(li);
+  const sp=li.querySelector("span");let k=0;const iv=setInterval(()=>{sp.textContent=t.slice(0,++k);if(k>=t.length)clearInterval(iv)},16);
+  while(ul.children.length>6)ul.firstElementChild.remove();}
+let fi=0;
+(function loop(){feedLine(A_FEED[fi++%A_FEED.length]);setTimeout(loop,2600+Math.random()*2200)})();
+
+// 지구
+(function(){
+  const cv=$("#globe");if(!window.d3){cv.remove();return}
+  const ctx=cv.getContext("2d");let S,R,proj,path,dots=[],lam=150,last=0;
+  const grat=d3.geoGraticule10();
+  function size(){const w=innerWidth<900?Math.min(innerWidth-36,420):Math.min(innerWidth>1100?340:290,innerHeight*.42);
+    const dpr=devicePixelRatio||1;S=w;cv.width=w*dpr;cv.height=w*dpr;cv.style.width=w+"px";cv.style.height=w+"px";ctx.setTransform(dpr,0,0,dpr,0,0);
+    R=w*.37;proj=d3.geoOrthographic().scale(R).translate([w/2,w/2]).clipAngle(90);path=d3.geoPath(proj,ctx)}
+  size();addEventListener("resize",size);
+  if(window.topojson)fetch("https://cdn.jsdelivr.net/npm/world-atlas@2/land-110m.json").then(r=>r.json()).then(w=>{
+    const land=topojson.feature(w,w.objects.land);
+    for(let lat=-78;lat<=82;lat+=1.4){const step=1.4/Math.max(.25,Math.cos(lat*Math.PI/180));for(let lon=-180;lon<180;lon+=step)if(d3.geoContains(land,[lon,lat]))dots.push([lon,lat])}
+  }).catch(()=>{});
+  const col={A:"#ff5a5a",B:"#ffb454",C:"#e8eef2"};
+  const SP={A:30,B:20,C:12};
+  const hitAt={};
+  const home=[A_HOME.lon,A_HOME.lat];
+  const arcs=A_THREATS.map(t=>{if(t.done||t.type!=="S")return null;const f=d3.geoInterpolate(home,[t.lon,t.lat]);return {f,geo:{type:"LineString",coordinates:d3.range(0,1.001,.02).map(f)}}});
+  // 출동 요청
+  const disp={};let dpTimer,firstDone=false;
+  function dispatch(i,t){
+    const th=A_THREATS[i];disp[i]=t;
+    
+    $("#dpT").textContent=now();$("#dpId").textContent=th.place;$("#dpPlace").textContent="";
+    const who=A_ASSIGN[Math.random()*A_ASSIGN.length|0];window._dpWho=who;feedLine(`[출동 요청] 폭주 센티넬 · ${th.place} → R.S.T. ${who}`);$("#dpWho").textContent="R.S.T. · "+who;
+    $("#dpTg").textContent=th.lv+"-CLASS SENTINEL";$("#dpCode").textContent=th.code||"-";$("#dpAttr").textContent=th.attr||"-";
+    $("#dpEta").textContent=(8+Math.random()*30|0)+" MIN";
+    const d=$("#disp");d.classList.add("on");clearTimeout(dpTimer);dpTimer=setTimeout(()=>d.classList.remove("on"),7000);
+  }
+  $("#dpOk").onclick=()=>{$("#disp").classList.remove("on");feedLine("[R.S.T.] 출동 승인 — "+(window._dpWho||"EDEN"));const cd=$("#camDep");cd.textContent="SUBJECT DEPLOYED";clearTimeout(cd._t);cd._t=setTimeout(()=>{cd.textContent="";},30000)};
+  const mono="'Share Tech Mono',Pretendard,monospace";
+  function label(x,y,lines,k,al){
+    ctx.font=`10px ${mono}`;const w=Math.max(...lines.map(l=>ctx.measureText(l).width))+14,h=lines.length*13+8;x=Math.min(Math.max(x,4),S-w-4);y=Math.min(Math.max(y,h/2+4),S-h/2-4);
+    ctx.globalAlpha=al;ctx.fillStyle="rgba(2,5,8,.86)";ctx.fillRect(x,y-h/2,w,h);ctx.strokeStyle=k;ctx.lineWidth=1;ctx.strokeRect(x+.5,y-h/2+.5,w-1,h-1);
+    ctx.fillStyle=k;ctx.fillRect(x,y-h/2,2,h);
+    lines.forEach((l,i)=>{ctx.fillStyle=i?"rgba(232,238,242,.7)":"#e8eef2";ctx.fillText(l,x+8,y-h/2+15+i*13)});ctx.globalAlpha=1}
+  function frame(t){
+    requestAnimationFrame(frame);
+    if(!B.classList.contains("arch"))return;
+    if(!firstDone){firstDone=true;setTimeout(()=>{const i=A_THREATS.findIndex(x=>x.type==="S"&&!x.done);if(i>-1)dispatch(i,performance.now())},3000)}
+    const dt=Math.min(50,t-last);last=t;lam+=dt*.005;
+    proj.rotate([lam,-18]);
+    const ctr=[-lam,18],c=S/2;
+    ctx.clearRect(0,0,S,S);
+
+    // 바깥 HUD 링
+    ctx.save();ctx.translate(c,c);ctx.rotate(-t*.00004);
+    ctx.strokeStyle="rgba(232,238,242,.14)";ctx.lineWidth=1;ctx.beginPath();ctx.arc(0,0,R*1.13,0,7);ctx.stroke();
+    for(let a=0;a<360;a+=5){const r1=R*1.13,r2=r1+(a%30?5:11),rad=a*Math.PI/180;ctx.strokeStyle=a%30?"rgba(232,238,242,.18)":"rgba(143,216,255,.55)";ctx.beginPath();ctx.moveTo(Math.cos(rad)*r1,Math.sin(rad)*r1);ctx.lineTo(Math.cos(rad)*r2,Math.sin(rad)*r2);ctx.stroke()}
+    ctx.restore();
+    ctx.save();ctx.translate(c,c);ctx.rotate(t*.00009);ctx.setLineDash([2,8]);ctx.strokeStyle="rgba(143,216,255,.25)";ctx.beginPath();ctx.arc(0,0,R*1.24,0,7);ctx.stroke();ctx.setLineDash([]);
+    ctx.strokeStyle="rgba(143,216,255,.6)";ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,R*1.24,0,.5);ctx.stroke();ctx.beginPath();ctx.arc(0,0,R*1.24,Math.PI,Math.PI+.25);ctx.stroke();ctx.restore();
+
+    // 대기 빛 + 구체
+    let g=ctx.createRadialGradient(c,c,R*.92,c,c,R*1.1);g.addColorStop(0,"rgba(143,216,255,.16)");g.addColorStop(1,"rgba(143,216,255,0)");
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(c,c,R*1.1,0,7);ctx.fill();
+    g=ctx.createRadialGradient(c-R*.35,c-R*.4,R*.1,c,c,R);g.addColorStop(0,"#11222e");g.addColorStop(1,"#03070a");
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(c,c,R,0,7);ctx.fill();
+    ctx.strokeStyle="rgba(232,238,242,.06)";ctx.lineWidth=1;ctx.beginPath();path(grat);ctx.stroke();
+    ctx.strokeStyle="rgba(143,216,255,.18)";ctx.beginPath();path({type:"LineString",coordinates:d3.range(-180,181,4).map(x=>[x,0])});ctx.stroke();
+
+    // 육지 (앞쪽일수록 밝게)
+    ctx.fillStyle="#e3edf2";
+    for(const p of dots){const d=d3.geoDistance(p,ctr);if(d>1.55)continue;const q=proj(p);ctx.globalAlpha=.18+.7*Math.cos(d);ctx.fillRect(q[0]-.9,q[1]-.9,1.8,1.8)}
+    ctx.globalAlpha=1;
+
+    // 스캔 띠
+    const scanLon=((t*.018)%360)-180;
+    ctx.fillStyle="rgba(143,216,255,.07)";ctx.beginPath();
+    path({type:"Polygon",coordinates:[[...d3.range(-89,90,4).map(a=>[scanLon-10,a]),[scanLon-10,89],[scanLon,89],...d3.range(89,-90,-4).map(a=>[scanLon,a]),[scanLon,-89],[scanLon-10,-89]]]});ctx.fill();
+    ctx.strokeStyle="rgba(143,216,255,.85)";ctx.lineWidth=1.5;ctx.shadowColor="#8fd8ff";ctx.shadowBlur=8;ctx.beginPath();path({type:"LineString",coordinates:d3.range(-89,90,3).map(a=>[scanLon,a])});ctx.stroke();ctx.shadowBlur=0;
+    $("#scanrd").innerHTML=`SCANNING · <b>${Math.abs(scanLon).toFixed(1)}°${scanLon<0?"W":"E"}</b>`;
+
+    // ARCH → 탐지 지점 연결선
+    ctx.setLineDash([3,6]);ctx.lineDashOffset=-t*.03;ctx.strokeStyle="rgba(143,216,255,.4)";ctx.lineWidth=1;
+    arcs.forEach((a,i)=>{if(!a||disp[i]&&t-disp[i]<9000)return;ctx.beginPath();path(a.geo);ctx.stroke()});ctx.setLineDash([]);
+    // 출동 경로 (빨간 선 + 이동하는 점)
+    for(const k in disp){const a=arcs[k],e=t-disp[k];if(!a||e>9000)continue;const pr=Math.min(1,e/4200),al=e>7000?1-(e-7000)/2000:1;
+      ctx.globalAlpha=al;ctx.strokeStyle="rgba(255,90,90,.85)";ctx.lineWidth=1.6;ctx.shadowColor="#ff5a5a";ctx.shadowBlur=8;
+      ctx.beginPath();path({type:"LineString",coordinates:d3.range(0,pr+.0001,.02).map(a.f)});ctx.stroke();ctx.shadowBlur=0;
+      const pt=a.f(pr);if(d3.geoDistance(pt,ctr)<1.55){const q=proj(pt);ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(q[0],q[1],3,0,7);ctx.fill();ctx.strokeStyle="#ff5a5a";ctx.beginPath();ctx.arc(q[0],q[1],7,0,7);ctx.stroke()}
+      ctx.globalAlpha=1}
+
+    // 탐지 지점
+    A_THREATS.forEach((th,i)=>{
+      const p=[th.lon,th.lat],dd=Math.abs(((th.lon-scanLon+540)%360)-180);
+      if(dd<1.5&&!th.done&&!(hitAt[i]&&t-hitAt[i]<5000)){hitAt[i]=t;feedLine(th.type==="S"?`[SCAN] 폭주 센티넬 감지 · ${th.place}`:`[SCAN] 괴수 출몰 · ${th.place} · 등급 ${th.lv}`);const li=$("#dt"+i);if(li){li.classList.add("hit");setTimeout(()=>li.classList.remove("hit"),4000)}if(th.type==="S"&&!(disp[i]&&t-disp[i]<15000))setTimeout(()=>dispatch(i,performance.now()),900);else if(th.type==="M"&&th.lv==="A")setTimeout(()=>feedLine(`[OPS] BANGUARD 2팀 대응 — ${th.place}`),1200)}
+      const dist=d3.geoDistance(p,ctr);if(dist>1.52)return;
+      const q=proj(p),k=th.type==="S"?"#c4a3ff":col[th.lv],fade=Math.min(1,(1.52-dist)*3);
+      if(th.done){ctx.globalAlpha=.5*fade;ctx.strokeStyle="#e8eef2";ctx.beginPath();ctx.arc(q[0],q[1],3.5,0,7);ctx.stroke();ctx.beginPath();ctx.moveTo(q[0]-3,q[1]-3);ctx.lineTo(q[0]+3,q[1]+3);ctx.stroke();ctx.globalAlpha=1;return}
+      const hot=hitAt[i]&&t-hitAt[i]<3500;
+      ctx.globalAlpha=fade;
+      // 파동
+      for(let w=0;w<2;w++){const ph=((t/1600)+i*.37+w*.5)%1;ctx.strokeStyle=k;ctx.globalAlpha=fade*(1-ph)*.9;ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(q[0],q[1],5+ph*(th.lv==="A"?30:22),0,7);ctx.stroke()}
+      ctx.globalAlpha=fade;
+      // 막대
+      const vx=q[0]-c,vy=q[1]-c,L=Math.hypot(vx,vy)||1,ux=vx/L,uy=vy/L,h=SP[th.lv]*(hot?1.5:1)*(.4+.6*Math.cos(dist));
+      const lg=ctx.createLinearGradient(q[0],q[1],q[0]+ux*h,q[1]+uy*h);lg.addColorStop(0,k);lg.addColorStop(1,"rgba(0,0,0,0)");
+      ctx.strokeStyle=lg;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(q[0],q[1]);ctx.lineTo(q[0]+ux*h,q[1]+uy*h);ctx.stroke();
+      // 점
+      ctx.shadowColor=k;ctx.shadowBlur=14;ctx.fillStyle=k;ctx.beginPath();if(th.type==="S"){ctx.moveTo(q[0],q[1]-6);ctx.lineTo(q[0]+6,q[1]);ctx.lineTo(q[0],q[1]+6);ctx.lineTo(q[0]-6,q[1]);ctx.closePath()}else ctx.arc(q[0],q[1],4,0,7);ctx.fill();ctx.shadowBlur=0;
+      ctx.fillStyle="#020406";ctx.beginPath();ctx.arc(q[0],q[1],1.4,0,7);ctx.fill();
+      // 록온
+      if(hot){const s=14+Math.max(0,1-(t-hitAt[i])/400)*20,e=6;ctx.strokeStyle=k;ctx.lineWidth=1.5;
+        [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([sx,sy])=>{ctx.beginPath();ctx.moveTo(q[0]+sx*s,q[1]+sy*(s-e));ctx.lineTo(q[0]+sx*s,q[1]+sy*s);ctx.lineTo(q[0]+sx*(s-e),q[1]+sy*s);ctx.stroke()})}
+      // 라벨
+      ctx.globalAlpha=1;
+    });
+
+    // ARCH 위치
+    const hd=d3.geoDistance(home,ctr);
+    if(hd<1.52){const q=proj(home),ph=(t/2000)%1;ctx.strokeStyle="#8fd8ff";ctx.globalAlpha=1-ph;ctx.beginPath();ctx.arc(q[0],q[1],6+ph*26,0,7);ctx.stroke();ctx.globalAlpha=1;
+      ctx.lineWidth=1.5;ctx.strokeRect(q[0]-7,q[1]-7,14,14);ctx.shadowColor="#8fd8ff";ctx.shadowBlur=10;ctx.fillStyle="#8fd8ff";ctx.fillRect(q[0]-2.5,q[1]-2.5,5,5);ctx.shadowBlur=0;
+      label(q[0]+12,q[1]-14,["ARCH"],"#8fd8ff",1)}
+
+    // 테두리 하이라이트
+    ctx.strokeStyle="rgba(232,238,242,.3)";ctx.lineWidth=1;ctx.beginPath();ctx.arc(c,c,R,0,7);ctx.stroke();
+    ctx.strokeStyle="rgba(143,216,255,.7)";ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(c,c,R,-2.4,-1.5);ctx.stroke();
+  }
+  requestAnimationFrame(frame);
+})();
+
+// 모달
+function openM(n){$("#mCat").textContent=n.cat;$("#mTtl").textContent=n.title;$("#mDate").textContent=n.date;$("#mTxt").textContent=n.body;$("#modal").classList.add("on")}
+function closeM(){$("#modal").classList.remove("on")}
+$("#modal").onclick=e=>{if(e.target.id==="modal")closeM()};
+
+// ── 효과 ──
+function scramble(el){
+  const fin=el.dataset.t||(el.dataset.t=el.textContent),set="█▓▒░<>/\\#@$%01";let f=0;
+  const t=setInterval(()=>{el.textContent=[...fin].map((c,i)=>c===" "||i<f/2?c:set[Math.random()*set.length|0]).join("");if(++f>fin.length*2){clearInterval(t);el.textContent=fin}},30);
+}
+
+// 총소리 (파일 없이 브라우저에서 합성)
+let AC;
+function noiseBuf(sec,pow){const sr=AC.sampleRate,len=sr*sec|0,b=AC.createBuffer(1,len,sr),d=b.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,pow);return b}
+function gunshot(){
+  try{
+    AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume&&AC.resume();
+    const t=AC.currentTime,out=AC.createGain();out.gain.value=.9;out.connect(AC.destination);
+    // 잔향 (사격장 실내)
+    const sr=AC.sampleRate,L=sr*1.6|0,ir=AC.createBuffer(2,L,sr);
+    for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<L;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/L,3.2)*(i<sr*.012?0:1)}
+    const cv=AC.createConvolver();cv.buffer=ir;const wet=AC.createGain();wet.gain.value=.38;
+    const lpw=AC.createBiquadFilter();lpw.type="lowpass";lpw.frequency.value=3200;
+    cv.connect(lpw).connect(wet).connect(out);
+    const bus=AC.createGain();bus.connect(out);bus.connect(cv);
+    // 탕! 앞머리의 날카로운 파열
+    const c1=AC.createBufferSource();c1.buffer=noiseBuf(.05,2);const hp=AC.createBiquadFilter();hp.type="highpass";hp.frequency.value=2500;
+    const g1=AC.createGain();g1.gain.setValueAtTime(2.2,t);g1.gain.exponentialRampToValueAtTime(.001,t+.05);
+    c1.connect(hp).connect(g1).connect(bus);c1.start(t);
+    // 몸통
+    const n=AC.createBufferSource();n.buffer=noiseBuf(.7,4);
+    const lp=AC.createBiquadFilter();lp.type="lowpass";lp.frequency.setValueAtTime(9000,t);lp.frequency.exponentialRampToValueAtTime(250,t+.45);
+    const g=AC.createGain();g.gain.setValueAtTime(1.8,t);g.gain.exponentialRampToValueAtTime(.001,t+.6);
+    n.connect(lp).connect(g).connect(bus);n.start(t);
+    // 가슴 울리는 저음
+    const o=AC.createOscillator(),og=AC.createGain();o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(34,t+.25);
+    og.gain.setValueAtTime(1.6,t);og.gain.exponentialRampToValueAtTime(.001,t+.35);
+    o.connect(og).connect(bus);o.start(t);o.stop(t+.36);
+  }catch(e){}
+}
+function glass(){
+  try{
+    const t0=AC.currentTime;
+    for(let k=0;k<16;k++){
+      const t=t0+k*.025+Math.random()*.06,s=AC.createBufferSource();s.buffer=noiseBuf(.12+Math.random()*.1,3);
+      const bp=AC.createBiquadFilter();bp.type="bandpass";bp.frequency.value=2500+Math.random()*6000;bp.Q.value=6+Math.random()*10;
+      const g=AC.createGain();g.gain.value=.5+Math.random()*.6;
+      s.connect(bp).connect(g).connect(AC.destination);s.start(t);
+    }
+  }catch(e){}
+}
+
+// 깨짐 모양 계산 (클릭 지점 중심 방사형)
+function geometry(x,y){
+  const W=innerWidth,H=innerHeight,R=Math.hypot(Math.max(x,W-x),Math.max(y,H-y)),rnd=Math.random;
+  const N=9,a0=rnd()*6.283;
+  // 탄착점 가까울수록 잘게, 멀수록 크게
+  const rings=[0,26+rnd()*14,80+rnd()*30,165+rnd()*50,300+rnd()*80,R*1.6];
+  const M=rings.length;
+  const ang=[...Array(N)].map((_,i)=>a0+i*6.283/N+(rnd()-.5)*.42);
+  const pts=ang.map(a=>rings.map((r,j)=>{if(!j)return[x,y];const rr=j===M-1?r:r*(.8+rnd()*.4),aa=a+(j<M-1?(rnd()-.5)*.2:0);return[x+Math.cos(aa)*rr,y+Math.sin(aa)*rr]}));
+  const jag=(a,b,n,amp)=>{let d=`M${a[0].toFixed(1)} ${a[1].toFixed(1)}`;const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L;
+    for(let t=1;t<n;t++){const f=t/n,o=(rnd()-.5)*amp;d+=`L${(a[0]+dx*f+nx*o).toFixed(1)} ${(a[1]+dy*f+ny*o).toFixed(1)}`}return d+`L${b[0].toFixed(1)} ${b[1].toFixed(1)}`};
+  const polys=[],edges=[];
+  for(let i=0;i<N;i++){const k=(i+1)%N;
+    polys.push([[x,y],pts[i][1],pts[k][1]]);
+    for(let j=1;j<M-1;j++){const q=[pts[i][j],pts[k][j],pts[k][j+1],pts[i][j+1]];
+      if(j>=3&&rnd()<.45){
+        if(rnd()<.5){polys.push([q[0],q[1],q[2]],[q[0],q[2],q[3]]);edges.push({d:jag(q[0],q[2],7,8),w:"w0",t:60+j*50})}
+        else{polys.push([q[0],q[1],q[3]],[q[1],q[2],q[3]]);edges.push({d:jag(q[1],q[3],7,8),w:"w0",t:60+j*50})}
+      }else polys.push(q);
+    }
+    for(let j=0;j<M-1;j++)edges.push({d:jag(pts[i][j],pts[i][j+1],4+j*2,3+j*2.5),w:j===0?"w2":j<3?"":"w1",t:j*45});
+    for(let j=1;j<M-1;j++)edges.push({d:jag(pts[i][j],pts[k][j],3+j*2,2+j*2),w:j<3?"w1":"w0",t:40+j*50});
+  }
+  for(let r of[7,12,19]){const n=16;let d="";for(let i=0;i<=n;i++){const a=i/n*6.283,rr=r*(.8+rnd()*.4);d+=(i?"L":"M")+(x+Math.cos(a)*rr).toFixed(1)+" "+(y+Math.sin(a)*rr).toFixed(1)}edges.push({d,w:"w0",t:15})}
+  return{polys,edges};
+}
+
+// 선수 사진 흑백본은 미리 만들어 둠 (클릭 순간 끊기지 않게)
+let GRAY=null;
+(function(){const im=document.querySelector("#fed .player .pic img");if(!im)return;
+  const mk=()=>setTimeout(()=>{try{const c=document.createElement("canvas");c.width=Math.min(600,im.naturalWidth);c.height=c.width*im.naturalHeight/im.naturalWidth|0;const x=c.getContext("2d");x.filter="grayscale(1) contrast(1.15) brightness(.85)";x.drawImage(im,0,0,c.width,c.height);
+    const d=x.getImageData(0,0,1,1).data;if(x.filter==="none"||d[0]!==d[1]){const id=x.getImageData(0,0,c.width,c.height),a=id.data;for(let i=0;i<a.length;i+=4){const v=Math.min(255,(a[i]*.3+a[i+1]*.59+a[i+2]*.11)*.9);a[i]=a[i+1]=a[i+2]=v}x.putImageData(id,0,0)}
+    GRAY=c.toDataURL("image/jpeg",.85)}catch(e){}},600);
+  im.complete&&im.naturalWidth?mk():im.addEventListener("load",mk,{once:true});
+})();
+
+let busy=false;
+function swap(e){
+  if(busy)return;busy=true;
+  let x=e.clientX||innerWidth/2,y=e.clientY||innerHeight/2;const toG=B.classList.contains("fed");
+  if(toG){ // 탄착점: 홍예준 사진 얼굴 쪽 (화면에 보일 때)
+    const ph=document.querySelector("#fed .player .pic");
+    if(ph){const r=ph.getBoundingClientRect(),fy=r.top+r.height*.3;if(r.width&&fy>40&&fy<innerHeight-40){x=r.left+r.width*.5;y=fy}}
+  }
+  const root=toG?$("#fed"):$("#arch"),sy=scrollY,geo=geometry(x,y);
+  gunshot();closeD();
+
+  // 지금 화면을 조각마다 복제 — 화면 밖 내용은 빼고, 조각은 자기 크기만큼만
+  const box=document.createElement("div");box.className="shards";
+  const W=innerWidth,H0=innerHeight,gnb=root.querySelector(".gnb");
+  const tpl=root.cloneNode(true);tpl.style.cssText="position:absolute;left:0;width:"+W+"px;top:"+(-sy)+"px";
+  [...root.children].forEach((el,k)=>{const r=el.getBoundingClientRect();if(getComputedStyle(el).position!=="fixed"&&(r.bottom<-50||r.top>H0+50)){const t=tpl.children[k];t.innerHTML="";t.style.cssText+=";height:"+r.height+"px;min-height:0;box-sizing:border-box;overflow:hidden;visibility:hidden"}});
+  const tg=tpl.querySelector(".gnb");if(tg){tg.style.position="relative";tg.style.top=Math.max(0,sy-gnb.offsetTop)+"px"}
+  if(toG){ // 사진 흑백본 미리 겹쳐 두기 (색 빠지는 건 투명도만 바꿈)
+    const ti=tpl.querySelector(".player .pic img");
+    if(ti&&GRAY){const g=document.createElement("img");g.className="gphoto";g.src=GRAY;ti.after(g)}
+  }
+  const oc=root.querySelectorAll("canvas");
+  geo.polys.forEach((p,idx)=>{
+    // 화면 안쪽으로 자른 경계 상자
+    let l=Infinity,t=Infinity,r=-Infinity,b=-Infinity;p.forEach(q=>{l=Math.min(l,q[0]);t=Math.min(t,q[1]);r=Math.max(r,q[0]);b=Math.max(b,q[1])});
+    l=Math.max(-20,Math.floor(l));t=Math.max(-20,Math.floor(t));r=Math.min(W+20,Math.ceil(r));b=Math.min(H0+20,Math.ceil(b));
+    if(r-l<2||b-t<2)return;
+    const w=r-l,h=b-t,s=document.createElement("div");s.className="shard";
+    s.style.cssText=`left:${l}px;top:${t}px;width:${w}px;height:${h}px;background:${toG?"#fff":"#05090e"};clip-path:polygon(${p.map(q=>(q[0]-l).toFixed(1)+"px "+(q[1]-t).toFixed(1)+"px").join(",")})`;
+    const c=tpl.cloneNode(true);c.style.left=(-l)+"px";c.style.top=(-sy-t)+"px";
+    c.querySelectorAll("canvas").forEach((cv,k)=>{try{cv.getContext("2d").drawImage(oc[k],0,0)}catch(e){}});
+    s.appendChild(c);
+    // 유리 단면 + 반사광 + 조각마다 다른 밝기
+    const P=p.map(q=>(q[0]-l).toFixed(1)+","+(q[1]-t).toFixed(1)).join(" "),gid="gl"+idx,lit=Math.random();
+    s.insertAdjacentHTML("beforeend",`<svg class="edge" width="${w}" height="${h}"><defs><linearGradient id="${gid}" gradientTransform="rotate(${Math.random()*180|0} .5 .5)"><stop offset=".38" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity="${(.08+Math.random()*.14).toFixed(2)}"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><polygon points="${P}" fill="${lit<.5?"#000":"#fff"}" fill-opacity="${(lit<.5?.04+lit*.3:(lit-.5)*.25).toFixed(2)}"/><polygon points="${P}" fill="url(#${gid})" stroke="rgba(0,0,0,.28)" stroke-width="7"/><polygon points="${P}" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="2.2"/></svg>`
+      +(toG?`<i class="tint" style="position:absolute;inset:0;z-index:8;background:rgba(40,44,50,.13)"></i>`:""));
+    s._c=[p.reduce((a,q)=>a+q[0],0)/p.length,p.reduce((a,q)=>a+q[1],0)/p.length];s._l=l;s._t=t;
+    box.appendChild(s);
+  });
+  B.appendChild(box);
+
+  // 금 가는 선 + 총알 자국
+  const NS="http://www.w3.org/2000/svg",cr=document.createElementNS(NS,"svg");cr.setAttribute("class","crack");
+  cr.innerHTML=`<defs><radialGradient id="bst"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".4" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>`
+    +`<g class="sh">`+geo.edges.filter(e=>e.w!=="w0").map(e=>`<path pathLength="1" style="transition-delay:${e.t}ms" d="${e.d}"/>`).join("")+`</g>`
+    +geo.edges.map(e=>`<path pathLength="1" class="${e.w}" style="transition-delay:${e.t}ms" d="${e.d}"/>`).join("")
+    +`<circle class="dust" cx="${x}" cy="${y}" r="17"/><circle class="burst" cx="${x}" cy="${y}" r="70"/><circle class="hole" cx="${x}" cy="${y}" r="4.5"/>`;
+  B.appendChild(cr);
+  for(let i=0;i<16;i++){const ch=document.createElement("i");ch.className="chip";const sz=2+Math.random()*5,a=Math.random()*6.283,v=60+Math.random()*160;
+    ch.style.cssText=`left:${x}px;top:${y}px;width:${sz}px;height:${sz*(.5+Math.random())}px;clip-path:polygon(0 0,100% ${Math.random()*60}%,${Math.random()*100}% 100%)`;
+    B.appendChild(ch);
+    ch.animate([{transform:"translate(0,0) rotate(0)",opacity:1},{transform:`translate(${Math.cos(a)*v}px,${Math.sin(a)*v*.6+220+Math.random()*200}px) rotate(${(Math.random()-.5)*720}deg)`,opacity:0}],{duration:650+Math.random()*400,easing:"cubic-bezier(.2,.6,.6,1)",fill:"forwards"}).onfinish=()=>ch.remove();}
+
+  // 조각 아래에서 모드 전환
+  B.classList.toggle("fed",!toG);B.classList.toggle("arch",toG);
+  if(toG){const pc=document.querySelector(".pic");if(pc){pc.classList.remove("dec");requestAnimationFrame(()=>requestAnimationFrame(()=>pc.classList.add("dec")))}}
+  document.title=toG?"ARCH // GUIDE EDEN":"한국사격협회 | KOREA SHOOTING ASSOCIATION";
+  scrollTo(0,0);
+  box.classList.add(toG?"punch":"shake");
+  requestAnimationFrame(()=>requestAnimationFrame(()=>cr.classList.add("draw")));
+  const hold=toG?620:330;               // 금 간 채로 멈춰 있는 시간
+  setTimeout(()=>[...box.children].forEach(s=>{
+    const [cx,cy]=s._c,d=Math.hypot(cx-x,cy-y)||1,m=Math.max(.4,2.6-d/260);
+    s._o=`translate(${((cx-x)/d*m+(Math.random()-.5)*.8).toFixed(2)}px,${((cy-y)/d*m+(Math.random()-.5)*.8).toFixed(2)}px) rotate(${((Math.random()-.5)*.5).toFixed(2)}deg)`;
+    s.style.transformOrigin=(cx-s._l)+"px "+(cy-s._t)+"px";s.style.transition="transform .06s ease-out";s.style.transform=s._o;
+  }),40);
+  if(toG)setTimeout(()=>box.classList.add("drain"),170);
+
+  // 와장창 — 탄착점 쪽은 앞으로 튀고, 나머지는 바깥쪽부터 차례로 무게 따라 떨어짐
+  setTimeout(()=>{
+    box.classList.remove("shake","punch");box.classList.add("go");cr.remove();
+    const H=innerHeight,R=Math.random;
+    [...box.children].forEach(s=>{
+      const [cx,cy]=s._c,dx=cx-x,dy=cy-y,dist=Math.hypot(dx,dy)||1,near=Math.max(0,1-dist/320),o=s._o||"";
+      s.style.transition="";
+      if(near>.55){   // 총알 맞은 자리: 앞으로 터져 나옴
+        s.animate([{transform:o,opacity:1},{transform:`translate(${(dx*1.6).toFixed(0)}px,${(dy*1.6+80).toFixed(0)}px) translateZ(${380+R()*300|0}px) rotate(${(R()-.5)*260|0}deg) rotateX(${(R()-.5)*180|0}deg)`,opacity:0}],
+          {duration:380+R()*200,easing:"cubic-bezier(.15,.7,.4,1)",fill:"forwards"});
+        return;
+      }
+      const delay=Math.min(380,30+dist*.32+R()*110),dur=820+R()*420,vx=dx/dist*(30+R()*110),fall=H-cy+180+R()*260;
+      const rz=(R()-.5)*(70+near*140),rx=(R()-.5)*110,ry=(R()-.5)*110;
+      s.animate([
+        {transform:o,opacity:1,offset:0},
+        {transform:`${o} translate(${(vx*.04).toFixed(1)}px,${(4+R()*6).toFixed(1)}px) rotate(${(rz*.03).toFixed(1)}deg)`,opacity:1,offset:.14,easing:"cubic-bezier(.55,0,1,.45)"},
+        {transform:`${o} translate(${vx.toFixed(0)}px,${fall.toFixed(0)}px) rotate(${rz.toFixed(0)}deg) rotateX(${rx.toFixed(0)}deg) rotateY(${ry.toFixed(0)}deg)`,opacity:1,offset:.9},
+        {transform:`${o} translate(${(vx*1.05).toFixed(0)}px,${(fall*1.12).toFixed(0)}px) rotate(${rz.toFixed(0)}deg) rotateX(${rx.toFixed(0)}deg) rotateY(${ry.toFixed(0)}deg)`,opacity:0,offset:1}
+      ],{duration:dur,delay,fill:"forwards"});
+    });
+    // 금 따라 흩날리는 잔 부스러기
+    geo.polys.forEach(p=>p.forEach(q=>{
+      if(q[0]<0||q[0]>innerWidth||q[1]<0||q[1]>H||R()<.45)return;
+      const ch=document.createElement("i");ch.className="chip";const sz=1.5+R()*4.5;
+      ch.style.cssText=`left:${q[0]}px;top:${q[1]}px;width:${sz}px;height:${sz*(.5+R())}px;opacity:${.6+R()*.4};clip-path:polygon(0 0,100% ${R()*60}%,${R()*100}% 100%)`;
+      B.appendChild(ch);
+      ch.animate([{transform:"translate(0,0)"},{transform:`translate(${(R()-.5)*120}px,${H-q[1]+60}px) rotate(${(R()-.5)*900}deg)`}],
+        {duration:700+R()*500,delay:Math.min(380,Math.hypot(q[0]-x,q[1]-y)*.32)+R()*120,easing:"cubic-bezier(.5,0,.9,.6)",fill:"forwards"}).onfinish=()=>ch.remove();
+    }));
+  },hold);
+
+  setTimeout(()=>{if(toG)document.querySelectorAll("#arch .scr").forEach(scramble)},hold+370);
+  setTimeout(()=>{box.remove();busy=false},hold+1750);
+}
+document.querySelectorAll(".switch").forEach(b=>b.addEventListener("click",swap));
+</script>
+</body>
+</html>
