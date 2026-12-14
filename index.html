@@ -491,19 +491,27 @@ html.qwait,html.qwait body{overflow:hidden}
 <script>
 document.documentElement.classList.add("qwait");
 (function(){
-  // 실제 준비 정도(0~1)는 window.__qp 로 들어옴. 숫자는 그에 맞춰 줄어드는 연출
-  const N0=600+Math.floor(Math.random()*1400),t0=performance.now();let shown=0,back=Math.floor(Math.random()*300)+40;
-  const fmt=n=>n.toLocaleString("ko-KR");
+  // 처음엔 큰 숫자 → 조금씩 줄어듦. 실제 준비 정도(window.__qp, 0~1)를 따라가되 한 번에 확 줄지 않게 속도 제한
+  const N0=700+Math.floor(Math.random()*1300),t0=performance.now(),fmt=n=>n.toLocaleString("ko-KR");
+  let shown=0,last=t0,nextNum=0,back=40+Math.floor(Math.random()*260);
+  const $q=id=>document.getElementById(id);
   window.__qp=0;
-  function tick(){
-    const q=document.getElementById("queue");if(!q||q.classList.contains("out"))return;
-    const el=(performance.now()-t0)/1000,fake=1-Math.exp(-el/5),p=Math.max(window.__qp,Math.min(.9,fake*.9));
-    shown+=(p-shown)*.12;
-    const n=Math.max(window.__qdone?0:1,Math.round(N0*(1-shown)));
-    document.getElementById("qN").innerHTML=n?fmt(n)+"<i>번째</i>":"접속 중";
-    document.getElementById("qB").style.width=(shown*100).toFixed(1)+"%";
-    back+=Math.random()<.5?Math.floor(Math.random()*9):0;document.getElementById("qBack").textContent=fmt(back);
-    const sec=Math.max(1,Math.round((1-shown)*12));document.getElementById("qW").textContent=window.__qdone?"곧 접속":sec+"초";
+  $q("qN").innerHTML=fmt(N0)+"<i>번째</i>";$q("qBack").textContent=fmt(back);$q("qW").textContent="계산 중";
+  function tick(now){
+    const q=$q("queue");if(!q||q.classList.contains("out"))return;
+    const dt=Math.min(.1,(now-last)/1000);last=now;
+    const el=(now-t0)/1000,fake=(1-Math.exp(-el/7))*.6;            // 실제 진행이 멈춰도 천천히는 줄어듦
+    const target=window.__qdone?1:Math.min(.96,Math.max(window.__qp*.96,fake));
+    shown=Math.min(1,shown+(window.__qdone?dt*.55:Math.max(0,Math.min(dt*.42,(target-shown)*.08))));   // 최대 속도 제한, 준비 끝나면 일정하게 0까지
+    if(now>=nextNum){                                                 // 숫자는 띄엄띄엄 줄어듦
+      nextNum=now+180+Math.random()*260;
+      const n=Math.round(N0*(1-shown));
+      $q("qN").innerHTML=n>0?fmt(n)+"<i>번째</i>":"접속 중";
+      back+=Math.random()<.6?1+Math.floor(Math.random()*7):0;$q("qBack").textContent=fmt(back);
+      $q("qW").textContent=n>0?Math.max(1,Math.ceil((1-shown)/.42))+"초":"곧 접속";
+    }
+    $q("qB").style.width=(shown*100).toFixed(1)+"%";
+    if(window.__qdone&&shown>=1){window.__qshown=1;$q("qN").innerHTML="접속 중";$q("qW").textContent="곧 접속";return}
     requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);
@@ -1265,20 +1273,21 @@ document.querySelectorAll(".switch").forEach(b=>b.addEventListener("click",swap)
   (function loop(){setTimeout(()=>{if(seen&&!document.hidden){hit(Math.random()<.35);if(Math.random()<.5)setTimeout(()=>hit(Math.random()<.25),420)}loop()},1500+Math.random()*1500)})();
 })();
 
-// 접속 대기 화면: 사진·글씨체·지구·흑백 사진까지 준비되면 닫기 (최대 15초)
+// 접속 대기 화면: 사진·글씨체·지구·흑백 사진까지 준비되면 닫기 (최대 8초)
 (function(){
   const q=document.getElementById("queue");if(!q)return;
   const t0=performance.now();let fontsOK=false,closing=false;
   (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>fontsOK=true);
-  setTimeout(()=>fontsOK=true,6000);
+  setTimeout(()=>fontsOK=true,4000);
   const imgsDone=()=>{if(window.__SINGLE&&!window.__D)return 0;const ims=[...document.images].filter(i=>i.getAttribute("src"));if(!ims.length)return 0;return ims.filter(i=>i.complete).length/ims.length};
   const close=()=>{if(closing)return;closing=true;window.__qdone=1;window.__qp=1;
-    setTimeout(()=>{q.classList.add("out");document.documentElement.classList.remove("qwait");setTimeout(()=>q.remove(),600)},700)};
+    (function wait(){if(!window.__qshown&&performance.now()-t0<12000)return setTimeout(wait,100);   // 숫자가 0까지 내려간 뒤
+      setTimeout(()=>{q.classList.add("out");document.documentElement.classList.remove("qwait");setTimeout(()=>q.remove(),600)},450)})()};
   (function check(){
     const parts=[imgsDone(),fontsOK?1:0,window.__globeReady?1:0,(GRAY||!document.querySelector("#fed .player .pic img"))?1:0];
     window.__qp=Math.min(.97,parts.reduce((a,b)=>a+b,0)/parts.length);
     const el=performance.now()-t0;
-    if((parts.every(v=>v>=1)&&el>1800)||el>15000)return close();
+    if(parts.every(v=>v>=1)||el>8000)return close();
     setTimeout(check,150);
   })();
 })();
