@@ -720,6 +720,11 @@ body.arch .modal .x{background:#7cd4ff;color:#04070c}
 .gx .comm{transition:opacity .3s,visibility 0s}
 .gx.pvt-on .comm{opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
 @media(max-width:900px){.msg{left:auto;right:10px;width:min(78vw,280px);height:44vh;bottom:12px}.gx.pvt-on .comm{display:none}}
+
+/* 캘린더: 여러 날 이어지는 일정(여행) */
+.mc>div.tr{background:rgba(255,90,90,.1);color:#ffd0d0}
+.mc>div.tr.td{outline-color:var(--c)}
+.mc-n div em{width:auto!important;min-width:34px;white-space:nowrap}
 /* ================= 전환 효과 (유리 깨짐) ================= */
 .shards{position:fixed;inset:0;z-index:90;pointer-events:none;overflow:hidden;perspective:1400px}
 .shards.shake{animation:sh .05s steps(2) 6}
@@ -1101,12 +1106,12 @@ const A_COMM = [
 //   from: 보낸 사람 / text: 내용 / tag: "공지"면 노란 꼬리표, 없으면 문자
 const A_INBOX = [
   {from:"ARCH", tag:"공지", text:"R.S.T. 전원 대기 태세 유지 바랍니다."},
-  {from:"HUGO", text:"끝났습니다."},
+  {from:"휴고", text:"끝났습니다."},
   {from:"HARMONY DIV.", tag:"공지", text:"정기 검진 일정이 변경되었습니다. 확인 바랍니다."},
   {from:"KARMA", text:"이번 출동 나도 같이 가?"},
   {from:"JUSTICE", text:"수고했어."},
 ];
-const A_ASSIGN = ["EDEN","EDEN","EDEN","KARMA","JUSTICE","HUGO"];
+const A_ASSIGN = ["EDEN","EDEN","EDEN","KARMA","JUSTICE","휴고"];
 // ✏️ 데이터 창 — R.S.T.
 const A_RST = [["임무","폭주 센티넬 제압"],["인원","4"],["담당 가이드","EDEN"],["대기 등급","2"],["누적 제압","38건"]];
 // ✏️ 데이터 창 — 부대 (이름, 상태, 출동중 여부)
@@ -1198,40 +1203,42 @@ document.querySelectorAll("#fl button").forEach(b=>b.onclick=()=>{
 // ================= REPORT 창 내용 =================
 // ✏️ 업무일지 — tag: 출동 / 훈련 / 대기
 const DUTY_LOG = [
-  {d:"2026.12.21", t:"06:40", tag:"출동", zone:"C-04 구역", gps:"21.31°N 157.86°W", target:"폭주 센티넬 1 · FULMEN", act:"비접촉 가이딩 시도 → 윈드-스태빌라이저 1발", res:"제압 완료 · 대상 의식 회복, 메디컬 이송", note:"현장 도착 4분. 민간인 대피가 늦었다. 다음엔 기다리지 않는다."},
-  {d:"2026.12.18", t:"14:00", tag:"훈련", zone:"사격장 B", gps:"", target:"", act:"R.S.T. 합동 제압 훈련", res:"전원 통과", note:"HUGO 반응 0.3초 느림. 본인도 알고 있음."},
-  {d:"2026.12.15", t:"23:12", tag:"출동", zone:"A-01 구역", gps:"24.47°N 160.02°W", target:"폭주 센티넬 1 · GLACIES", act:"비접촉 가이딩 · 윈드-스태빌라이저 미사용", res:"제압 완료 · 발사 없음", note:"쏠 필요 없었다. 그게 제일 좋은 결과."},
+  {d:"2026.12.17", t:"06:40", tag:"출동", zone:"C-04 구역", gps:"21.31°N 157.86°W", target:"폭주 센티넬 1 · FULMEN", act:"비접촉 가이딩 시도 → 윈드-스태빌라이저 1발", res:"제압 완료 · 대상 의식 회복, 메디컬 이송", note:"현장 도착 4분. 민간인 대피가 늦었다. 다음엔 기다리지 않는다."},
+  {d:"2026.12.15", t:"14:00", tag:"훈련", zone:"사격장 B", gps:"", target:"", act:"R.S.T. 합동 제압 훈련", res:"전원 통과", note:"휴고 반응 0.3초 느림. 본인도 알고 있음."},
+  {d:"2026.12.12", t:"23:12", tag:"출동", zone:"A-01 구역", gps:"24.47°N 160.02°W", target:"폭주 센티넬 1 · GLACIES", act:"비접촉 가이딩 · 윈드-스태빌라이저 미사용", res:"제압 완료 · 발사 없음", note:"쏠 필요 없었다. 그게 제일 좋은 결과."},
   {d:"2026.12.10", t:"09:00", tag:"대기", zone:"HANGAR 8", gps:"", target:"", act:"대기 태세 유지", res:"호출 없음", note:""},
 ];
 // ✏️ 무기사용일지
 const ARMS_LOG = [
-  {d:"2026.12.21 06:52", arm:"권총", rd:"윈드-스태빌라이저 1발", why:"폭주 센티넬 제압 — 비접촉 가이딩 후 안정화", chk:"탄피 1 회수 · 보고 완료"},
-  {d:"2026.12.18 14:30", arm:"권총", rd:"실탄 120발 · 윈드-스태빌라이저 6발", why:"R.S.T. 합동 훈련", chk:"사용량 정상"},
-  {d:"2026.12.16 10:00", arm:"권총", rd:"—", why:"정기 정비", chk:"이상 없음 · 리코일 스프링 교체"},
-  {d:"2026.12.15 23:20", arm:"권총", rd:"윈드-스태빌라이저 미사용", why:"출동 — 비접촉 가이딩으로 제압", chk:"휴대 확인"},
+  {d:"2026.12.17 06:52", arm:"권총", rd:"윈드-스태빌라이저 1발", why:"폭주 센티넬 제압 — 비접촉 가이딩 후 안정화", chk:"탄피 1 회수 · 보고 완료"},
+  {d:"2026.12.15 14:30", arm:"권총", rd:"실탄 120발 · 윈드-스태빌라이저 6발", why:"R.S.T. 합동 훈련", chk:"사용량 정상"},
+  {d:"2026.12.13 10:00", arm:"권총", rd:"—", why:"정기 정비", chk:"이상 없음 · 리코일 스프링 교체"},
+  {d:"2026.12.12 23:20", arm:"권총", rd:"윈드-스태빌라이저 미사용", why:"출동 — 비접촉 가이딩으로 제압", chk:"휴대 확인"},
 ];
-// ✏️ 캘린더 — 날짜: [일정, s:1이면 세나랑 같이(빨간 줄)]
+// ✏️ 캘린더 — 날짜: [일정, 1이면 지아랑 같이(빨간 점)]
+//    trips: 며칠 이어지는 일정 (from~to 날짜)
 const CAL = {y:2026, m:12, ev:{
-  3:[["정기 검진"]], 10:[["대기 근무"]], 15:[["출동"]], 18:[["합동 훈련"]],
-  19:[["지아랑 사격장",1]], 24:[["비번 · 저녁",1]], 25:[["비번",1]], 31:[["연말 대기"]],
-}};
+  3:[["정기 검진"]], 10:[["대기 근무"]], 12:[["출동"]], 15:[["합동 훈련"]], 17:[["출동"]],
+  19:[["지아랑 사격장",1]], 31:[["연말 대기"]],
+}, trips:[{from:20, to:30, t:"지아랑 유럽"}]};
 // ✏️ 투두 — ok:true면 완료
 const TODO = [
-  {t:"12.21 출동 보고서 제출", ok:true, by:"12.21"},
-  {t:"리코일 스프링 교체", ok:true, by:"12.16"},
-  {t:"검진 결과 수령 — HARMONY DIV.", by:"12.23"},
-  {t:"휴고 보고서 독촉", by:"12.23"},
+  {t:"12.17 출동 보고서 제출", ok:true, by:"12.18"},
+  {t:"리코일 스프링 교체", ok:true, by:"12.13"},
+  {t:"여권 · 출국 준비", ok:true, by:"12.19"},
   {t:"24일 저녁 예약 확인", by:"12.24"},
+  {t:"검진 결과 수령 — HARMONY DIV.", by:"복귀 후"},
+  {t:"휴고 보고서 독촉", by:"복귀 후"},
   {t:"지아 사격장 기록 정리해서 보내기", by:"—"},
 ];
 // ✏️ 공용 메모 — who: "EDEN" 또는 "지아" (오래된 것부터)
 const MEMO = [
-  {who:"지아", d:"12.20 22:40", t:"24일 저녁 내가 예약할게. 이번엔 취소 금지."},
-  {who:"EDEN", d:"12.20 22:41", t:"호출 오면 휴고 보낸다."},
-  {who:"지아", d:"12.21 07:30", t:"출동이었어? 깼더니 없길래."},
-  {who:"EDEN", d:"12.21 08:05", t:"C-04. 다친 사람 없음. 나도."},
-  {who:"지아", d:"12.21 08:06", t:"'나도'를 맨 뒤에 붙이는 버릇 좀 고쳐."},
-  {who:"EDEN", d:"12.21 08:10", t:"알았어. 나 안 다쳤어. 다른 사람도 없고."},
+  {who:"지아", d:"12.17 07:30", t:"출동이었어? 깼더니 없길래."},
+  {who:"EDEN", d:"12.17 08:05", t:"C-04. 다친 사람 없음. 나도."},
+  {who:"지아", d:"12.17 08:06", t:"'나도'를 맨 뒤에 붙이는 버릇 좀 고쳐."},
+  {who:"EDEN", d:"12.17 08:10", t:"알았어. 나 안 다쳤어. 다른 사람도 없고."},
+  {who:"지아", d:"12.19 22:40", t:"24일 저녁 내가 예약할게. 이번엔 취소 금지."},
+  {who:"EDEN", d:"12.19 22:41", t:"호출 와도 휴고 보낸다."},
 ];
 // ✏️ 사진 — img: 파일 이름 (비워 두면 빈 칸), pos: 사진에서 보일 위치
 const PHOTOS = [
@@ -1261,11 +1268,15 @@ const RPV = {
 // 대시보드 배치 (기능 여러 개를 한 창에)
 const rpCard=(t,sub,body,cls="")=>`<section class="rp-c ${cls}"><div class="rp-ch"><b>${t}${sub?`<small>${sub}</small>`:""}</b></div><div class="rp-cb">${body}</div></section>`;
 RPV.mini=()=>{const {y,m,ev}=CAL,f=new Date(y,m-1,1).getDay(),n=new Date(y,m,0).getDate(),k=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Seoul"})),today=k.getFullYear()===y&&k.getMonth()+1===m?k.getDate():0;
-  let h=`<div class="mc-t"><b>${y}.${String(m).padStart(2,"0")}</b><span><i style="display:inline-block;width:6px;height:6px;background:var(--c);margin-right:5px"></i>EDEN &nbsp;<i style="display:inline-block;width:6px;height:6px;background:var(--red);margin-right:5px"></i>지아</span></div><div class="mc">`+"SMTWTFS".split("").map(d=>`<span>${d}</span>`).join("");
+  let h=`<div class="mc-t"><b>${y}.${String(m).padStart(2,"0")}</b><span><i style="display:inline-block;width:6px;height:6px;background:var(--c);margin-right:5px"></i>ME &nbsp;<i style="display:inline-block;width:6px;height:6px;background:var(--red);margin-right:5px"></i>지아</span></div><div class="mc">`+"SMTWTFS".split("").map(d=>`<span>${d}</span>`).join("");
   for(let i=0;i<f;i++)h+="<div></div>";
-  for(let d=1;d<=n;d++){const e=ev[d]||[];h+=`<div class="${d===today?"td ":""}${e.length?"e":""}" title="${esc(e.map(x=>x[0]).join(", "))}">${d}${e.length?`<i>${e.map(x=>`<u class="${x[1]?"s":""}"></u>`).join("")}</i>`:""}</div>`}
-  const up=Object.keys(ev).map(Number).filter(d=>!today||d>=today).slice(0,3);
-  return h+`</div><div class="mc-n">${up.map(d=>ev[d].map(x=>`<div class="${x[1]?"s":""}"><em>${m}.${d}</em><span>${esc(x[0])}</span></div>`).join("")).join("")}</div>`};
+  const trips=CAL.trips||[],inT=d=>trips.find(t=>d>=t.from&&d<=t.to);
+  for(let d=1;d<=n;d++){const e=ev[d]||[],t=inT(d),wd=(f+d-1)%7;
+    const tc=t?` tr${d===t.from||wd===0?" t0":""}${d===t.to||wd===6?" t1":""}`:"";
+    h+=`<div class="${d===today?"td ":""}${e.length||t?"e":""}${tc}" title="${esc([...(t?[t.t]:[]),...e.map(x=>x[0])].join(", "))}">${d}${e.length?`<i>${e.map(x=>`<u class="${x[1]?"s":""}"></u>`).join("")}</i>`:""}</div>`}
+  const items=[...trips.filter(t=>!today||t.to>=today).map(t=>({d:t.from,lb:`${m}.${t.from}–${t.to}`,t:t.t,s:1})),
+    ...Object.keys(ev).map(Number).filter(d=>!today||d>=today).flatMap(d=>ev[d].map(x=>({d,lb:`${m}.${d}`,t:x[0],s:x[1]})))].sort((a,b)=>a.d-b.d).slice(0,3);
+  return h+`</div><div class="mc-n">${items.map(x=>`<div class="${x.s?"s":""}"><em>${x.lb}</em><span>${esc(x.t)}</span></div>`).join("")}</div>`};
 RPV.ops=()=>RPV.duty().replace(/^(<div class="rp-sum">[\s\S]*?<\/div>)([\s\S]*)$/,(a,sum,list)=>`<div class="rp-g ops">${sum}${rpCard("업무일지","DUTY",list)}${rpCard("무기사용일지","ARMS",`<ul class="al">${ARMS_LOG.map(x=>`<li><div class="t"><span>${x.d}</span></div><div class="rdl">${esc(x.rd)}</div><div class="w">${esc(x.arm)} · ${esc(x.why)}</div><div class="c">${esc(x.chk)}</div></li>`).join("")}</ul>`)}</div>`);
 RPV.pvt=()=>`<div class="pv">
   <div class="pv-l"><div class="pv-lb">CALENDAR</div>${RPV.mini()}</div>
@@ -1281,7 +1292,7 @@ function msgRender(){let h="",lastD="",lastW="";
     if(!me&&lastW!==x.who)h+=`<div class="nm">${esc(x.who)}</div>`;lastW=x.who;
     h+=`<div class="r${me?" me":""}"><div class="bb">${esc(x.t)}</div><span class="t">${t||""}</span></div>`});
   const b=$("#msgB");b.innerHTML=h;b.scrollTop=b.scrollHeight}
-function msgToggle(on){const m=$("#msg");on=on===undefined?!m.classList.contains("on"):on;if(on)msgRender();if(on&&!matchMedia("(max-width:900px)").matches){const c=document.querySelector(".comm"),r=c.getBoundingClientRect(),pr=m.offsetParent.getBoundingClientRect();Object.assign(m.style,{left:r.left-pr.left+"px",top:r.top-pr.top+"px",width:r.width+"px",height:r.height+"px",right:"auto"})}m.classList.toggle("on",on);m.setAttribute("aria-hidden",!on)}
+function msgToggle(on){const m=$("#msg");on=on===undefined?!m.classList.contains("on"):on;if(on)msgRender();if(on&&!matchMedia("(max-width:900px)").matches){const c=document.querySelector(".comm"),r=c.getBoundingClientRect(),pr=m.offsetParent.getBoundingClientRect();Object.assign(m.style,{left:r.left-pr.left+"px",top:r.top-pr.top+"px",width:r.width+"px",height:r.height+"px",right:"auto"})}if(on)requestAnimationFrame(()=>{const b=$("#msgB");b.scrollTop=b.scrollHeight});m.classList.toggle("on",on);m.setAttribute("aria-hidden",!on)}
 let rpCur=null;
 function rpOpen(key,btn,tab){
   const w=$("#rpw");
