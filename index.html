@@ -1232,7 +1232,11 @@ if(document.getElementById("queue"))document.documentElement.classList.add("qwai
   <div class="a-ft" id="mFt"></div>
 </div></div>
 
+<!-- ✏️ 관리자 모드에서 저장한 내용(일지·메모·사진·배너·BGM)은 data.js에 따로 저장돼요. index.html을 새로 올려도 내용은 그대로예요 -->
+<script src="data.js"></script>
 <script>
+// data.js에 저장된 내용이 있으면 그걸 쓰고, 없으면 아래 기본값을 써요
+function pickD(k,d){const D=window.EDEN_DATA;return D&&D[k]!=null?D[k]:d}
 // 사진 불러오기: 파일 하나 버전이면 맨 끝 데이터(__D)에서, 아니면 같은 폴더 파일에서
 function IMG(k){return (window.__D&&__D[k])||k}
 function applyImgs(){if(window.__SINGLE&&!window.__D)return;document.querySelectorAll("img[data-img]").forEach(im=>{im.src=IMG(im.dataset.img);im.removeAttribute("data-img")})}
@@ -1288,7 +1292,7 @@ const CAREER = [
 //   url: 눌렀을 때 갈 주소, name: 이미지 안 뜰 때 보일 이름
 //   높이는 40px로 맞춰져요 (200×40 배너가 딱 맞음)
 //   title·sub를 쓰면 큰 배너(창 폭에 꽉 차게)로 나오고 글씨가 위에 얹혀요 / red:true 붉은 테두리
-/*@D:BANNERS*/const BANNERS = [
+/*@D:BANNERS*/const BANNERS = pickD("BANNERS", [
   {img:"dead-center.webp", url:"http://eden.zip", title:"DEAD CENTER", sub:"내 현실은 여기야. 네 옆엔 나고, 내 앞엔 너야.", red:true},
   {img:"https://e4e5.uk/bn.png", url:"https://e4e5.uk", title:"e4e5", sub:"king's gambit accepted"},
   {img:"https://vance.zip/images/notion/edad0339/banner-image.webp", url:"https://vance.zip", title:"LIMBIC SYSTEM", sub:""},
@@ -1298,7 +1302,7 @@ const CAREER = [
   {img:"panoptes.webp", url:"https://panoptes.blue", title:"Project Blue", sub:""},   // panoptes.blue
   {img:"dontwake.png", url:"https://dontwake.me", title:"if......", sub:""},   // dontwake.me
   // ✏️ 새 배너는 이 위에 한 줄씩: {img:"배너 이미지 주소", url:"갠홈 주소", title:"타이틀", sub:"서브타이틀"},
-];/*@E*/
+]);/*@E*/
 
 // ── ARCH 모드 전용 ──
 // ✏️ 탐지 목록
@@ -1455,27 +1459,27 @@ document.querySelectorAll("#fl button").forEach(b=>b.onclick=()=>{
 });
 // ================= REPORT 창 내용 =================
 // ✏️ 업무일지 — tag: 출동 / 훈련 / 대기
-/*@D:DUTY_LOG*/const DUTY_LOG = [
+/*@D:DUTY_LOG*/const DUTY_LOG = pickD("DUTY_LOG", [
   {d:"2026.12.17", t:"06:40", tag:"출동", zone:"C-04 구역", gps:"21.31°N 157.86°W", target:"폭주 센티넬 1 · FULMEN", act:"비접촉 가이딩 시도 → 윈드-스태빌라이저 1발", res:"제압 완료 · 대상 의식 회복, 메디컬 이송", note:"현장 도착 4분. 민간인 대피가 늦었다. 다음엔 기다리지 않는다."},
   {d:"2026.12.15", t:"14:00", tag:"훈련", zone:"사격장 B", gps:"", target:"", act:"R.S.T. 합동 제압 훈련", res:"전원 통과", note:"휴고 반응 0.3초 느림. 본인도 알고 있음."},
   {d:"2026.12.12", t:"23:12", tag:"출동", zone:"A-01 구역", gps:"24.47°N 160.02°W", target:"폭주 센티넬 1 · GLACIES", act:"비접촉 가이딩 · 윈드-스태빌라이저 미사용", res:"제압 완료 · 발사 없음", note:"쏠 필요 없었다. 그게 제일 좋은 결과."},
   {d:"2026.12.10", t:"09:00", tag:"대기", zone:"HANGAR 8", gps:"", target:"", act:"대기 태세 유지", res:"호출 없음", note:""},
-];/*@E*/
+]);/*@E*/
 // ✏️ 무기사용일지
-/*@D:ARMS_LOG*/const ARMS_LOG = [
+/*@D:ARMS_LOG*/const ARMS_LOG = pickD("ARMS_LOG", [
   {d:"2026.12.17 06:52", arm:"권총", rd:"윈드-스태빌라이저 1발", why:"폭주 센티넬 제압 — 비접촉 가이딩 후 안정화", chk:"탄피 1 회수 · 보고 완료"},
   {d:"2026.12.15 14:30", arm:"권총", rd:"실탄 120발 · 윈드-스태빌라이저 6발", why:"R.S.T. 합동 훈련", chk:"사용량 정상"},
   {d:"2026.12.13 10:00", arm:"권총", rd:"—", why:"정기 정비", chk:"이상 없음 · 리코일 스프링 교체"},
   {d:"2026.12.12 23:20", arm:"권총", rd:"윈드-스태빌라이저 미사용", why:"출동 — 비접촉 가이딩으로 제압", chk:"휴대 확인"},
-];/*@E*/
+]);/*@E*/
 // ✏️ 캘린더 — 날짜: [일정, 1이면 지아랑 같이(빨간 점)]
 //    trips: 며칠 이어지는 일정 (from~to 날짜)
-/*@D:CAL*/const CAL = {y:2026, m:12, ev:{
+/*@D:CAL*/const CAL = pickD("CAL", {y:2026, m:12, ev:{
   3:[["정기 검진"]], 10:[["대기 근무"]], 12:[["출동"]], 15:[["합동 훈련"]], 17:[["출동"]],
   19:[["지아랑 사격장",1]], 31:[["연말 대기"]],
-}, trips:[{from:20, to:30, t:"지아랑 유럽"}]};/*@E*/
+}, trips:[{from:20, to:30, t:"지아랑 유럽"}]});/*@E*/
 // ✏️ 투두 — ok:true면 완료
-/*@D:TODO*/const TODO = [
+/*@D:TODO*/const TODO = pickD("TODO", [
   {t:"12.17 출동 보고서 제출", ok:true, by:"12.18"},
   {t:"리코일 스프링 교체", ok:true, by:"12.13"},
   {t:"여권 · 출국 준비", ok:true, by:"12.19"},
@@ -1483,23 +1487,23 @@ document.querySelectorAll("#fl button").forEach(b=>b.onclick=()=>{
   {t:"검진 결과 수령 — HARMONY DIV.", by:"복귀 후"},
   {t:"휴고 보고서 독촉", by:"복귀 후"},
   {t:"지아 사격장 기록 정리해서 보내기", by:"—"},
-];/*@E*/
+]);/*@E*/
 // ✏️ 공용 메모 — who: "EDEN" 또는 "지아" (오래된 것부터)
-/*@D:MEMO*/const MEMO = [
+/*@D:MEMO*/const MEMO = pickD("MEMO", [
   {who:"지아", d:"12.17 07:30", t:"출동이었어? 깼더니 없길래."},
   {who:"EDEN", d:"12.17 08:05", t:"C-04. 다친 사람 없음. 나도."},
   {who:"지아", d:"12.17 08:06", t:"'나도'를 맨 뒤에 붙이는 버릇 좀 고쳐."},
   {who:"EDEN", d:"12.17 08:10", t:"알았어. 나 안 다쳤어. 다른 사람도 없고."},
   {who:"지아", d:"12.19 22:40", t:"24일 저녁 내가 예약할게. 이번엔 취소 금지."},
   {who:"EDEN", d:"12.19 22:41", t:"호출 와도 휴고 보낸다."},
-];/*@E*/
+]);/*@E*/
 // ✏️ 사진 — img: 파일 이름 (비워 두면 빈 칸), pos: 사진에서 보일 위치
-/*@D:PHOTOS*/const PHOTOS = [
+/*@D:PHOTOS*/const PHOTOS = pickD("PHOTOS", [
   {img:"pv-photo1.webp", pos:"50% 28%", cap:"지아랑 생일."},
   {img:"pv-photo2.webp", pos:"50% 40%", cap:"불 속성 아니랄까봐."},
   {img:"pv-photo3.webp", pos:"40% 30%", cap:"잠탱이."},
   {img:"", cap:""},{img:"", cap:""},{img:"", cap:""},
-];/*@E*/
+]);/*@E*/
 const RP = {
   ops:{path:"ARCH://REPORT/MISSION LOG", foot:["CLASSIFIED","ARCH 기록 보관"], tabs:[["duty","업무일지","DUTY"],["arms","무기사용일지","ARMS"]]},
   pvt:{path:"ARCH://REPORT/PRIVATE", foot:["PRIVATE","EDEN ONLY"], tabs:[["cal","CALENDAR"],["todo","TO-DO"],["memo","MEMO","SHARED"],["photo","PHOTO"]]},
@@ -1832,8 +1836,8 @@ function scramble(el){
 
 // ✏️ BGM — 가이드 화면으로 넘어가면 흘러나와요. 관리자 모드 BGM 메뉴에서 올리고 지울 수 있어요
 //   여러 곡이면 위에서부터 차례로, 한 곡이면 반복 재생
-/*@D:BGM*/const BGM = [
-];/*@E*/
+/*@D:BGM*/const BGM = pickD("BGM", [
+]);/*@E*/
 let bgmEl=null,bgmG=null,bgmI=0,bgmFail=0,bgmOff=(()=>{try{return localStorage.getItem("bgmOff")==="1"}catch(e){return false}})();
 const bgmOK=()=>BGM.length>0&&bgmFail<BGM.length;
 function bgmFit(){const np=document.querySelector("#bgmBtn .np"),mq=np&&np.querySelector(".mq");if(!mq||mq.dataset.fit||!np.clientWidth)return;mq.dataset.fit="1";
@@ -2117,7 +2121,7 @@ document.querySelectorAll(".switch").forEach(b=>b.addEventListener("click",swap)
 // ================= 관리자 모드 =================
 // 여는 법: 주소 뒤에 #admin  (eden.zip/#admin)
 // 깃허브 토큰으로만 열려요. 토큰은 이 파일에 없고, 로그인한 기기의 브라우저에만 저장돼요.
-// [저장]을 누르면 깃허브 저장소의 index.html에 바로 올라가요.
+// [저장]을 누르면 깃허브 저장소의 data.js(내용)에 바로 올라가요. index.html(디자인)은 건드리지 않아요.
 (function(){
   const REPO="alsidl/eden.zip",FILE="index.html",API="https://api.github.com/repos/"+REPO;
   const DATA={DUTY_LOG,ARMS_LOG,CAL,TODO,MEMO,PHOTOS,BANNERS,BGM};
@@ -2129,7 +2133,7 @@ document.querySelectorAll(".switch").forEach(b=>b.addEventListener("click",swap)
       <input type="password" id="admPw" placeholder="GITHUB TOKEN" autocapitalize="off" spellcheck="false"><div class="err" id="admErr"></div>
       <div class="row"><button type="button" id="admCancel">CANCEL</button><button type="submit">ENTER</button></div></form></div>
     <div id="adm"><header class="adm-h"><b><i></i>ARCH://ADMIN</b><span class="st" id="admSt">변경 없음</span><span class="sp"></span>
-      <button class="adm-btn" id="admDl">파일로 받기</button><button class="adm-btn pri" id="admSave">저장</button><button class="adm-btn" id="admClose">닫기</button></header>
+      <button class="adm-btn" id="admDl">백업 받기</button><button class="adm-btn pri" id="admSave">저장</button><button class="adm-btn" id="admClose">닫기</button></header>
       <div class="adm-body"><nav class="adm-nav" id="admNav"></nav><main class="adm-main" id="admMain"></main></div></div>
     <div class="adm-toast" id="admToast"></div>`;
   document.body.append(...wrap.children);
@@ -2180,7 +2184,7 @@ document.querySelectorAll(".switch").forEach(b=>b.addEventListener("click",swap)
     if(type==="ck")return `<div class="${cls}"><input type="checkbox" data-i="${i}" data-key="${key}"${v?" checked":""}><label>${lb}</label></div>`;
     if(type==="area")return `<div class="${cls}"><label>${lb}</label><textarea data-i="${i}" data-key="${key}">${esc(String(v))}</textarea></div>`;
     if(type==="img"){const wide=opt===1;return `<div class="adm-f w6"><label>${lb}</label><div class="adm-img"><span class="th${wide?" wide":""}" style="background-image:url('${v?IMG(v):""}')"></span><div class="bt">
-      ${wide?`<input type="text" data-i="${i}" data-key="${key}" value="${esc(v.startsWith("up-")?"(올린 이미지)":v)}" placeholder="https://... 이미지 주소">`:""}
+      ${wide?`<input type="text" data-i="${i}" data-key="${key}" value="${esc(/(^|\/)up-/.test(v)?"(올린 이미지)":v)}" placeholder="https://... 이미지 주소">`:""}
       <label class="up">${v?"바꾸기":"사진 올리기"}<input type="file" accept="image/*" data-i="${i}" data-key="${key}" data-wide="${wide?1:0}"></label></div></div></div>`}
     return `<div class="${cls}"><label>${lb}</label><input type="text" data-i="${i}" data-key="${key}" value="${esc(String(v))}"></div>`}
   function listView(k){const s=S[k],a=s.arr();
@@ -2192,7 +2196,8 @@ document.querySelectorAll(".switch").forEach(b=>b.addEventListener("click",swap)
     m.querySelectorAll("input[type=text],textarea,select").forEach(el=>el.addEventListener("input",()=>{const o=a[el.dataset.i];if(el.value==="(올린 이미지)")return;o[el.dataset.key]=el.value;
       if(el.dataset.key==="img"){const th=el.closest(".adm-img").querySelector(".th");th.style.backgroundImage=`url('${IMG(el.value)}')`}mark()}));
     m.querySelectorAll("input[type=checkbox]").forEach(el=>el.onchange=()=>{const o=a[el.dataset.i];if(el.checked)o[el.dataset.key]=true;else delete o[el.dataset.key];mark()});
-    m.querySelectorAll("input[type=file]").forEach(el=>el.onchange=async()=>{const f=el.files[0];if(!f)return;const key=await putImg(f,el.dataset.wide==="1");a[el.dataset.i][el.dataset.key]=key;mark();listView(k);toast("이미지를 넣었어요")});
+    m.querySelectorAll("input[type=file]").forEach(el=>el.onchange=async()=>{const f=el.files[0];if(!f)return;const lb=el.parentNode;lb.firstChild.textContent="올리는 중…";
+      try{const key=await putImg(f,el.dataset.wide==="1");a[el.dataset.i][el.dataset.key]=key;mark();listView(k);toast("이미지를 올렸어요 · 저장을 눌러야 홈에 반영돼요")}catch(err){alert("이미지를 올리지 못했어요.\n"+(err.message||err));listView(k)}});
     m.querySelectorAll("[data-mv]").forEach(b=>b.onclick=()=>{const i=+b.dataset.i,j=i+ +b.dataset.mv;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];mark();listView(k)});
     m.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{if(!confirm("이 항목을 지울까요?"))return;a.splice(+b.dataset.del,1);mark();listView(k);nav()});
     m.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{b.dataset.add==="top"?a.unshift(s.blank()):a.push(s.blank());mark();listView(k);nav();if(b.dataset.add==="end")m.scrollTop=m.scrollHeight})}
@@ -2218,13 +2223,39 @@ document.querySelectorAll(".switch").forEach(b=>b.addEventListener("click",swap)
     m.querySelectorAll("[data-cadd]").forEach(b=>b.onclick=()=>{b.dataset.cadd==="ev"?calRows.push({d:1,t:"",s:false}):tripRows.push({from:1,to:2,t:""});calSave();calView();nav()})}
   // ---- 설정 ----
   function setView(){const t=tok();$a("#admMain").innerHTML=`<h3>토큰 · 저장 방법</h3><p class="desc">이 기기에 저장된 깃허브 토큰으로 들어와 있어요.</p>
-    <div class="adm-help"><b>저장하면</b> 깃허브 ${REPO} 저장소의 index.html이 바로 바뀌고, 1~2분 뒤 eden.zip에 반영돼요.<br>
-    저장하기 전에 창을 닫거나 새로고침하면 고친 내용이 사라져요.<br>
-    <b>파일로 받기</b>는 깃허브 저장이 안 될 때 쓰는 예비 방법이에요. 받은 파일을 저장소에 직접 올리면 돼요.<br><br>
+    <div class="adm-help"><b>저장하면</b> 깃허브 ${REPO} 저장소의 <b>data.js</b>(일지·메모·일정·사진·배너·BGM)가 바뀌고, 1~2분 뒤 eden.zip에 반영돼요.<br>
+    디자인 파일인 index.html은 건드리지 않아요. 그래서 <b>새 index.html을 올려도 저장한 내용은 그대로</b> 남아요.<br>
+    올린 사진은 img 폴더, 음악은 bgm 폴더에 들어가요. 목록에서 뺀 파일은 저장할 때 같이 지워요.<br><br>
     토큰은 홈페이지 파일 어디에도 없고, 이 기기 브라우저에만 저장돼 있어요. 기기를 잃어버리면 깃허브 Settings → Developer settings → Personal access tokens에서 이 토큰을 지우면 바로 막혀요.</div>
+    <div class="adm-sub">예전에 저장한 내용 되살리기</div>
+    <div class="adm-help">index.html을 새로 올리면서 덮여 버린 내용을, 관리자 모드로 마지막에 저장했던 버전에서 찾아와요. 불러온 뒤 <b>저장</b>을 누르면 확정돼요.</div>
+    <div class="adm-rows"><div class="adm-row"><div class="adm-f w6" style="flex-direction:row;gap:8px;flex-wrap:wrap"><button class="adm-btn pri" id="admRestore">마지막 관리자 저장본에서 되살리기</button><span class="desc" id="admRsSt" style="margin:0;align-self:center"></span></div></div></div>
+    <div class="adm-sub">이 기기</div>
     <div class="adm-rows"><div class="adm-row"><div class="adm-f w3"><label>이 기기의 토큰</label><input type="text" value="${t?t.slice(0,11)+"••••••••"+t.slice(-4):"없음"}" disabled></div>
     <div class="adm-f w3" style="justify-content:flex-end"><button class="adm-btn del" id="admOut">이 기기에서 토큰 지우고 나가기</button></div></div></div>`;
+    $a("#admRestore").onclick=restoreOld;
     $a("#admOut").onclick=()=>{if(dirty&&!confirm("저장 안 한 변경이 있어요. 그래도 나갈까요?"))return;try{localStorage.removeItem(TK)}catch(e){}ok=false;dirty=0;$a("#admClose").click();toast("이 기기에서 토큰을 지웠어요")}}
+  // ---- 예전 index.html(관리자 저장본)에서 내용 되살리기 ----
+  async function restoreOld(){const st=$a("#admRsSt"),say=m=>st&&(st.textContent=m);
+    try{say("저장 기록 찾는 중…");
+      const r=await gh("/commits?path=index.html&per_page=60");if(!r.ok)throw new Error("기록을 못 읽었어요 ("+r.status+")");
+      const c=(await r.json()).find(x=>/^ARCH admin: 홈 내용 수정/.test(x.commit.message));if(!c){say("");alert("관리자 모드로 저장한 기록이 없어요.");return}
+      const when=new Date(c.commit.author.date).toLocaleString("ko-KR",{timeZone:"Asia/Seoul",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"});
+      if(!confirm(when+"에 관리자 모드로 저장한 내용을 불러올까요?\n지금 화면의 일지·메모·일정·사진·배너·BGM이 그 내용으로 바뀌어요.")){say("");return}
+      say("불러오는 중…");
+      const raw=await gh("/contents/index.html?ref="+c.sha,{headers:{Accept:"application/vnd.github.raw"}});if(!raw.ok)throw new Error("그 버전을 못 읽었어요 ("+raw.status+")");
+      const src=await raw.text(),got={};
+      src.replace(/\/\*@D:(\w+)\*\/const \1 = ([\s\S]*?);\/\*@E\*\//g,(m,n,ex)=>{try{let e=ex.trim();const pm=e.match(/^pickD\("\w+",\s*([\s\S]*)\)$/);if(pm)e=pm[1];got[n]=new Function("return ("+e+")")()}catch(err){}return m});
+      // 그 버전 안에 들어 있던 사진·배너 이미지는 img 폴더로 옮겨요
+      const i=src.lastIndexOf('window.__D={"'),j=src.indexOf(";applyImgs()",i);let OD={};if(i>0&&j>i)try{OD=JSON.parse(src.slice(i+11,j))}catch(e){}
+      const fix=async list=>{for(const o of list||[])if(o&&typeof o.img==="string"&&o.img.startsWith("up-")&&OD[o.img]){const url=OD[o.img],path="img/"+o.img;say("이미지 옮기는 중… "+o.img);await upFile(path,url.slice(url.indexOf(",")+1),"ARCH admin: 이미지 복구");window.__D=window.__D||{};__D[path]=url;o.img=path}};
+      await fix(got.PHOTOS);await fix(got.BANNERS);
+      // 그 뒤에 지워진 음악 파일이 있으면 그 시점 파일을 찾아 다시 올려요
+      if(got.BGM){const lr=await gh("/contents/bgm"),have=new Set(lr.ok?(await lr.json()).map(f=>f.path):[]);
+        for(const t of got.BGM)if(t&&t.src&&!have.has(t.src)){say("음악 되살리는 중… "+(t.title||""));const rr=await gh("/contents/"+t.src+"?ref="+c.sha,{headers:{Accept:"application/vnd.github.raw"}});if(rr.ok)await upFile(t.src,ab64(await rr.arrayBuffer()),"ARCH admin: BGM 복구")}}
+      let n=0;for(const k in got){const v=got[k],cur=DATA[k];if(!cur)continue;n++;if(Array.isArray(cur)){cur.splice(0,cur.length,...v)}else{for(const kk of Object.keys(cur))delete cur[kk];Object.assign(cur,v)}}
+      bgmI=0;mark();nav();say(n+"가지 내용을 불러왔어요 · 위의 저장을 눌러야 확정돼요");toast("불러왔어요 · 저장을 눌러 주세요")}
+    catch(e){say("");alert("되살리지 못했어요.\n"+(e.message||e))}}
   // ---- BGM ----
   const pv={};let pa=null;
   const ab64=buf=>{const u=new Uint8Array(buf);let s="";for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)};
@@ -2262,37 +2293,32 @@ document.querySelectorAll(".switch").forEach(b=>b.addEventListener("click",swap)
   async function putImg(f,keepAnim){window.__D=window.__D||{};let url;
     if(keepAnim&&/gif|webp/.test(f.type)&&f.size<1.6e6)url=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(f)});
     else{const bm=await createImageBitmap(f),max=keepAnim?800:1000,sc=Math.min(1,max/Math.max(bm.width,bm.height)),c=document.createElement("canvas");c.width=Math.round(bm.width*sc);c.height=Math.round(bm.height*sc);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);url=c.toDataURL("image/webp",.82);if(!url.startsWith("data:image/webp"))url=c.toDataURL("image/jpeg",.85)}
-    const key="up-"+Date.now().toString(36)+(url.startsWith("data:image/gif")?".gif":".webp");__D[key]=url;return key}
+    const ext=url.startsWith("data:image/gif")?"gif":url.startsWith("data:image/jpeg")?"jpg":url.startsWith("data:image/png")?"png":"webp",path="img/up-"+Date.now().toString(36)+"."+ext;
+    await upFile(path,url.slice(url.indexOf(",")+1),"ARCH admin: 이미지 추가");__D[path]=url;return path}
+  async function upFile(path,b64c,msg){const r=await gh("/contents/"+path,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:msg,content:b64c})});
+    if(!r.ok&&r.status!==422)throw new Error(r.status===403||r.status===404?"이 토큰엔 저장 권한이 없어요":"올리기 실패 ("+r.status+")")}
   // ---- 화면에 바로 반영 ----
   let rt;function refresh(){clearTimeout(rt);rt=setTimeout(()=>{try{bgmFail=0;bgmLabel();ytInit();if(typeof rpCur!=="undefined"&&rpCur)rpOpen(rpCur,null,rpCur);if($a("#msg")&&$a("#msg").classList.contains("on"))msgRender();
     const nb=[...document.querySelectorAll("#fl button")].find(b=>/NETWORK/.test(b.textContent));if($a("#netw").classList.contains("on")&&nb){netToggle(nb);netToggle(nb)}}catch(e){console.warn(e)}},250)}
-  // ---- index.html 만들어 받기 ----
-  const ser=(n,v)=>Array.isArray(v)?"[\n"+v.map(o=>"  "+JSON.stringify(o)).join(",\n")+(v.length?",":"")+"\n]":JSON.stringify(v);
-  function build(src){
-    if(!src.includes("/*@"+"D:DUTY_LOG*/"))throw new Error("파일 형식이 달라요");
-    src=src.replace(/\/\*@D:(\w+)\*\/[\s\S]*?\/\*@E\*\//g,(m,n)=>DATA[n]?`/*@D:${n}*/const ${n} = ${ser(n,DATA[n])};/*@E*/`:m);
-    const i=src.lastIndexOf('window.__D={"'),j=src.indexOf(";applyImgs()",i);
-    if(i>0&&j>i&&window.__D){const used=JSON.stringify([PHOTOS,BANNERS]),D={};for(const k in __D)if(!k.startsWith("up-")||used.includes(`"${k}"`))D[k]=__D[k];src=src.slice(0,i)+"window.__D="+JSON.stringify(D)+src.slice(j)}
-    return src}
+  // ---- data.js 만들기 · 저장 ----
+  const ser=v=>Array.isArray(v)?"[\n"+v.map(o=>"    "+JSON.stringify(o)).join(",\n")+"\n  ]":JSON.stringify(v);
+  const dataJS=()=>"// eden.zip 내용 — 관리자 모드(eden.zip/#admin)가 저장하는 파일이에요. 직접 고치지 않아도 돼요.\nwindow.EDEN_DATA = {\n"+Object.keys(DATA).map(k=>"  "+JSON.stringify(k)+": "+ser(DATA[k])).join(",\n")+"\n};\n";
   const b64=str=>{const u=new TextEncoder().encode(str);let s="";for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)};
   const done=m=>{dirty=0;const s=$a("#admSt");s.textContent=m;s.classList.remove("dirty")};
-  // 깃허브에 바로 저장
+  async function imgClean(){try{const r=await gh("/contents/img");if(!r.ok)return;const list=await r.json(),used=JSON.stringify([PHOTOS,BANNERS]);
+    for(const f of list)if(f.type==="file"&&f.name.startsWith("up-")&&!used.includes(`"${f.path}"`))await gh("/contents/"+f.path,{method:"DELETE",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:"ARCH admin: 이미지 삭제",sha:f.sha})})}catch(e){}}
   $a("#admSave").onclick=async()=>{const bt=$a("#admSave");if(bt.disabled)return;bt.disabled=true;bt.textContent="저장 중…";
     try{
-      const meta=await gh(`/contents/${FILE}`,{headers:{Accept:"application/vnd.github.object"}});if(!meta.ok)throw new Error(meta.status===401?"토큰이 만료됐거나 지워졌어요":"깃허브에서 파일을 못 찾았어요 ("+meta.status+")");
-      const sha=(await meta.json()).sha;
-      const raw=await gh(`/contents/${FILE}`,{headers:{Accept:"application/vnd.github.raw"}});if(!raw.ok)throw new Error("원본을 읽지 못했어요 ("+raw.status+")");
-      const out=build(await raw.text());
-      const put=await gh(`/contents/${FILE}`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:"ARCH admin: 홈 내용 수정",content:b64(out),sha})});
-      if(!put.ok)throw new Error(put.status===403||put.status===404?"이 토큰엔 저장 권한이 없어요 (Contents: Read and write 필요)":put.status===409?"그 사이 파일이 바뀌었어요. 새로고침 후 다시 해 주세요":"저장 실패 ("+put.status+")");
-      await bgmClean();done("저장 완료 · 1~2분 뒤 반영");toast("깃허브에 저장했어요 · 1~2분 뒤 eden.zip에 반영돼요")}
+      const meta=await gh("/contents/data.js",{headers:{Accept:"application/vnd.github.object"}});
+      if(meta.status===401)throw new Error("토큰이 만료됐거나 지워졌어요");
+      const sha=meta.ok?(await meta.json()).sha:undefined;
+      const put=await gh("/contents/data.js",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:"ARCH admin: 내용 저장",content:b64(dataJS()),...(sha?{sha}:{})})});
+      if(!put.ok)throw new Error(put.status===403||put.status===404?"이 토큰엔 저장 권한이 없어요 (Contents: Read and write 필요)":put.status===409?"그 사이 파일이 바뀌었어요. 다시 눌러 주세요":"저장 실패 ("+put.status+")");
+      await bgmClean();await imgClean();done("저장 완료 · 1~2분 뒤 반영");toast("저장했어요 · 1~2분 뒤 eden.zip에 반영돼요")}
     catch(e){alert("저장하지 못했어요.\n"+(e.message||e))}
     finally{bt.disabled=false;bt.textContent="저장"}};
-  // 예비: 파일로 받기
-  $a("#admDl").onclick=async()=>{let src;
-    try{const r=await gh(`/contents/${FILE}`,{headers:{Accept:"application/vnd.github.raw"}});if(!r.ok)throw 0;src=build(await r.text())}catch(e){alert("원본 파일을 읽지 못했어요.");return}
-    const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([src],{type:"text/html"}));a.download="index.html";document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);
-    done("파일 받음 · 깃허브에 올리면 반영");toast("index.html을 받았어요")};
+  // 예비: 내용 파일(data.js) 받기
+  $a("#admDl").onclick=()=>{const x=document.createElement("a");x.href=URL.createObjectURL(new Blob([dataJS()],{type:"text/javascript"}));x.download="data.js";document.body.append(x);x.click();setTimeout(()=>{URL.revokeObjectURL(x.href);x.remove()},2000);toast("data.js를 받았어요 (백업용)")};
 })();
 
 </script>
