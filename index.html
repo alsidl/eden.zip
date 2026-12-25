@@ -1823,9 +1823,9 @@ function scramble(el){
 // ✏️ BGM — 가이드 화면으로 넘어가면 흘러나와요. 관리자 모드 BGM 메뉴에서 올리고 지울 수 있어요
 //   여러 곡이면 위에서부터 차례로, 한 곡이면 반복 재생
 /*@D:BGM*/const BGM = [
+  {"src":"bgm/my326a6k.mp3","title":"Embers in the Wind"},
   {"yt":"TqHkqFnPHEU","title":"[ARCH] Eden | Theme BGM 01"},
   {"yt":"qy04g9jq24k","title":"[ARCH] Sena | Theme BGM 01"},
-  {"src":"bgm/my326a6k.mp3","title":"Embers in the Wind"},
 ];/*@E*/
 let bgmEl=null,bgmG=null,bgmI=0,bgmFail=0,bgmOff=(()=>{try{return localStorage.getItem("bgmOff")==="1"}catch(e){return false}})();
 const bgmOK=()=>BGM.length>0&&bgmFail<BGM.length;
