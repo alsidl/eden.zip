@@ -46,7 +46,7 @@ window.EDEN_DATA = {
     {"img":"https://xn--oh5b11z.kr/pure-kr-1.gif","url":"https://xn--oh5b11z.kr/","title":"Syringe","sub":"beats per minute"},
     {"img":"seokyoung.webp","url":"http://xn--3i4bm3g.love","title":"QUARTZ · OBSIDIAN","sub":"ANOTHER WORLD · ANOTHER STORY"},
     {"img":"panoptes.webp","url":"https://panoptes.blue","title":"Project Blue","sub":""},
-    {"img":"dontwake.png","url":"https://dontwake.me","title":"if......","sub":""},
+    {"img":"dontwake.png","url":"https://epilogue.mov","title":"if......","sub":""},
     {"img":"https://shane.dothome.co.kr/banner/ever.jpg","url":"https://셰인.love","title":"Forever Anchorage","sub":""},
     {"img":"https://hakamiah.dothome.co.kr/banner/kael.jpg","url":"https://하카미아.love","title":"Поцелуй в шею ангела?","sub":""}
   ],
