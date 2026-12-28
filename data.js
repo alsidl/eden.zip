@@ -48,7 +48,8 @@ window.EDEN_DATA = {
     {"img":"panoptes.webp","url":"https://panoptes.blue","title":"Project Blue","sub":""},
     {"img":"dontwake.png","url":"https://epilogue.mov","title":"if......","sub":""},
     {"img":"https://shane.dothome.co.kr/banner/ever.jpg","url":"https://셰인.love","title":"Forever Anchorage","sub":""},
-    {"img":"https://hakamiah.dothome.co.kr/banner/kael.jpg","url":"https://하카미아.love","title":"Поцелуй в шею ангела?","sub":""}
+    {"img":"https://hakamiah.dothome.co.kr/banner/kael.jpg","url":"https://하카미아.love","title":"Поцелуй в шею ангела?","sub":""},
+    {"img":"https://tistory1.daumcdn.net/tistory/9095748/skinSetting/c7662da4dbbf4854801fd94543547b68","url":"https://elwup-ai.tistory.com","title":"The Pocket Wayfinder","sub":""}
   ],
   "BGM": [
     {"src":"bgm/my326a6k.mp3","title":"Embers in the Wind"},
