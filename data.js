@@ -52,6 +52,7 @@ window.EDEN_DATA = {
     {"img":"https://tistory1.daumcdn.net/tistory/9095748/skinSetting/c7662da4dbbf4854801fd94543547b68","url":"https://elwup-ai.tistory.com","title":"The Pocket Wayfinder","sub":""}
   ],
   "BGM": [
+    {"src":"bgm/my7fj0lr.mp3","title":"Wind Shot"},
     {"src":"bgm/my326a6k.mp3","title":"Embers in the Wind"},
     {"yt":"TqHkqFnPHEU","title":"[ARCH] Eden | Theme BGM 01"},
     {"yt":"qy04g9jq24k","title":"[ARCH] Sena | Theme BGM 01"}
