@@ -45,7 +45,8 @@ window.EDEN_DATA = {
     {"img":"https://shane.dothome.co.kr/banner/ever.jpg","url":"https://셰인.love","title":"Forever Anchorage","sub":""},
     {"img":"https://hakamiah.dothome.co.kr/banner/kael.jpg","url":"https://하카미아.love","title":"Поцелуй в шею ангела?","sub":""},
     {"img":"https://tistory1.daumcdn.net/tistory/9095748/skinSetting/c7662da4dbbf4854801fd94543547b68","url":"https://elwup-ai.tistory.com","title":"The Pocket Wayfinder","sub":""},
-    {"img":"https://club.purewith.me/banner/justice.gif","url":"https://justiceloves.me/","title":"늑골 안의 푸른 심장","sub":"JUST I CEE YOUR HEART"}
+    {"img":"https://club.purewith.me/banner/justice.gif","url":"https://justiceloves.me/","title":"늑골 안의 푸른 심장","sub":"JUST I CEE YOUR HEART"},
+    {"img":"img/up-myczjtzz.webp","url":"https://equinoxorbit.github.io/luciol/","title":"See you at the end of voyage","sub":""}
   ],
   "BGM": [
     {"src":"bgm/my7fj0lr.mp3","title":"Wind Shot"},
